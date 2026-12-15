@@ -1,5 +1,5 @@
 [build]
-  command = "mkdir -p dist && cp index.html dist/index.html"
+  command = "node scripts/build-palettes.mjs"
   publish = "dist"
 
 [[headers]]
