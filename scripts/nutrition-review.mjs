@@ -1,3 +1,4 @@
+import { applyCalculatorV2 } from './calculator-v2.mjs';
 /* Original-palette nutrition review; no changes to gradient/flat previews. */
 const MEAL="function npMealCard(m){\n const [type,n,name,kcal,macros,ingredients,url,label]=m;\n return `<article class=\"card nutrition-surface nutrition-meal\"><div class=\"np-meal-top\"><span class=\"np-tag\">${esc(type)} №${n}</span><span class=\"np-kcal\">~${kcal} ккал</span></div><h2>${esc(name)}</h2><div class=\"np-macros\">${['Белки','Жиры','Углеводы'].map((x,i)=>`<span><strong>${num(macros[i])} г</strong><small>${x}</small></span>`).join('')}</div><div class=\"np-ingredients\"><h3>Ингредиенты</h3>${ingredients.map(([a,b])=>b?`<div class=\"ingredient-line\"><span>${esc(a)}</span><strong>${esc(b)}</strong></div>`:`<div class=\"np-ingredient-label\">${esc(a)}</div>`).join('')}</div>${ingredients.some(([a])=>a.includes('батончик*'))?'<p class=\"np-ingredient-footnote\">'+esc(nutritionData.instructions.find(([h])=>h.includes('батончик*'))?.[1]||'')+'</p>':''}${url?`<button class=\"action outline np-recipe-link\" onclick=\"npOpenRecipe('${url}','${label}')\">${esc(label)}</button>`:''}</article>`;\n}";
 const ARTICLE="function npArticle(title,sections){return `<article class=\"card nutrition-surface np-reading-article\">${title?`<h2>${esc(title)}</h2>`:''}${sections.map(([heading,paras])=>`<section class=\"np-prose-section\">${heading?`<h3>${esc(heading)}</h3>`:''}${npParagraphs(Array.isArray(paras)?paras:[paras])}</section>`).join('')}</article>`}";
@@ -40,7 +41,7 @@ export function applyNutritionReview(html){
  replace("Object.assign(window,{npChooseLevel,npChooseRation,npRationBack,npOpenRecipe,nutritionRations,personalCalculator,calculateNutritionPreview,npUpdateMacros});","Object.assign(window,{npChooseLevel,npChooseRation,npRationBack,npOpenRecipe,npOpenInstructions,npInvalidate,nutritionRations,personalCalculator,calculateNutritionPreview,npUpdateMacros});");
  replace("rationLevel=0;rationNumber=0}if(to!=='detail')","rationLevel=0;rationNumber=0;rationInstructions=false}if(to!=='detail')");
  replace("if(screen==='calculator'&&personalResult!==null)npUpdateMacros()","if(screen==='calculator'&&npSubmitted)npUpdateMacros()");
- return applyNutritionReview8(applyNutritionReview7(applyNutritionReview5(applyNutritionReview4(applyNutritionReview3(html.replace('</style>',CSS+'\n#view[data-screen=calculator] .calc-current-goal:empty{display:none}\n</style>'))))));
+ return applyCalculatorV2(applyNutritionReview8(applyNutritionReview7(applyNutritionReview5(applyNutritionReview4(applyNutritionReview3(html.replace('</style>',CSS+'\n#view[data-screen=calculator] .calc-current-goal:empty{display:none}\n</style>')))))));
 }
 
 
