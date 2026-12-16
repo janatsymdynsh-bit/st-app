@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { applyNutritionReview } from './nutrition-review.mjs';
+import { applyCalculatorV2 } from './calculator-v2.mjs';
 import { applyNutritionPreview, nutritionCSS } from './nutrition-preview.mjs';
 
 // Reference palette only. Original 3.4 is copied byte for byte.
@@ -99,7 +100,7 @@ const source = applyNutritionPreview(applyCommonReview(originalSource));
 const assets = html => html.match(/data:[^"'\x60\s)]+/g)||[];
 rmSync('dist',{recursive:true,force:true});
 mkdirSync('dist',{recursive:true});
-writeFileSync('dist/index.html',applyNutritionReview(finalizePalette(source.replace('</style>',commonReviewCSS+'</style>'),'original')));
+writeFileSync('dist/index.html',applyCalculatorV2(applyNutritionReview(finalizePalette(source.replace('</style>',commonReviewCSS+'</style>'),'original'))));
 for (const [slug,label] of Object.entries(palettes)) {
  let variant = makeVariant(source,slug,label,sharedCSS,gradientCSS);
  if(slug==='gradient'){variant=variant.replace("</style>",gradientReviewCSS+"</style>");variant=variant.replace(/<body([^>]*)>/i,(tag)=>tag+flatLogoFilters);}
@@ -116,5 +117,5 @@ for (const [slug,label] of Object.entries(palettes)) {
  writeFileSync('dist/'+slug+'/index.html',variant);
  console.log('Built /'+slug+'/ — '+label);
 }
-assert.equal(readFileSync('dist/index.html','utf8'),applyNutritionReview(finalizePalette(source.replace('</style>',commonReviewCSS+'</style>'),'original')));
+assert.equal(readFileSync('dist/index.html','utf8'),applyCalculatorV2(applyNutritionReview(finalizePalette(source.replace('</style>',commonReviewCSS+'</style>'),'original'))));
 assert.deepEqual(assets(source),assets(originalSource));
