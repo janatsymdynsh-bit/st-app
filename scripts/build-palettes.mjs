@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { applyCalculatorV2 } from './calculator-v2.mjs';
 import { applyNutritionReview } from './nutrition-review.mjs';
 import { applyNutritionPreview, nutritionCSS } from './nutrition-preview.mjs';
 
@@ -124,7 +125,7 @@ const source = applyNutritionPreview(applyCommonReview(originalSource));
 const assets = html => html.match(/data:[^"'\x60\s)]+/g)||[];
 rmSync('dist',{recursive:true,force:true});
 mkdirSync('dist',{recursive:true});
-writeFileSync('dist/index.html',applyReviewGeometry(applyNutritionReview(finalizePalette(source.replace('</style>',commonReviewCSS+'</style>'),'original'))));
+writeFileSync('dist/index.html',applyCalculatorV2(applyReviewGeometry(applyNutritionReview(finalizePalette(source.replace('</style>',commonReviewCSS+'</style>'),'original')))));
 for (const [slug,label] of Object.entries(palettes)) {
  let variant = makeVariant(source,slug,label,sharedCSS,gradientCSS);
  if(slug==='gradient'){variant=variant.replace("</style>",gradientReviewCSS+"</style>");variant=variant.replace(/<body([^>]*)>/i,(tag)=>tag+flatLogoFilters);}
@@ -133,7 +134,7 @@ for (const [slug,label] of Object.entries(palettes)) {
    variant=variant.replace(/<body([^>]*)>/i,(tag)=>tag+flatLogoFilters);
    variant=variant.replace("</body>",flatOutlineScript+"</body>");
  }
- variant=applyPaletteNutritionReview(finalizePalette(variant.replace('</style>',commonReviewCSS+'</style>'),slug),slug);
+ variant=applyCalculatorV2(applyPaletteNutritionReview(finalizePalette(variant.replace('</style>',commonReviewCSS+'</style>'),slug),slug));
  assert.notEqual(variant,source);
  if(slug==='flat'){assert.ok(variant.includes('id="flat-theme-switch"'));assert.ok(variant.includes('data-theme="dark"'));assert.ok(variant.includes('st34-flat-theme'));}
  assert.deepEqual(assets(variant),assets(source),'Embedded assets must remain identical');
@@ -141,5 +142,5 @@ for (const [slug,label] of Object.entries(palettes)) {
  writeFileSync('dist/'+slug+'/index.html',variant);
  console.log('Built /'+slug+'/ — '+label);
 }
-assert.equal(readFileSync('dist/index.html','utf8'),applyReviewGeometry(applyNutritionReview(finalizePalette(source.replace('</style>',commonReviewCSS+'</style>'),'original'))));
+assert.equal(readFileSync('dist/index.html','utf8'),applyCalculatorV2(applyReviewGeometry(applyNutritionReview(finalizePalette(source.replace('</style>',commonReviewCSS+'</style>'),'original')))));
 assert.deepEqual(assets(source),assets(originalSource));
