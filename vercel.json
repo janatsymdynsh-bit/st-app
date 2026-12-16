@@ -1,0 +1,17 @@
+{
+  "framework": null,
+  "buildCommand": "node scripts/build-palettes.mjs",
+  "outputDirectory": "dist",
+  "installCommand": "echo 'No dependencies required'",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}
