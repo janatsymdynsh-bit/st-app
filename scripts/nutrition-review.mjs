@@ -33,7 +33,7 @@ export function applyNutritionReview(html){
  replace("Object.assign(window,{npChooseLevel,npChooseRation,npRationBack,npOpenRecipe,nutritionRations,personalCalculator,calculateNutritionPreview,npUpdateMacros});","Object.assign(window,{npChooseLevel,npChooseRation,npRationBack,npOpenRecipe,npOpenInstructions,npInvalidate,nutritionRations,personalCalculator,calculateNutritionPreview,npUpdateMacros});");
  replace("rationLevel=0;rationNumber=0}if(to!=='detail')","rationLevel=0;rationNumber=0;rationInstructions=false}if(to!=='detail')");
  replace("if(screen==='calculator'&&personalResult!==null)npUpdateMacros()","if(screen==='calculator'&&npSubmitted)npUpdateMacros()");
- return applyNutritionReview7(applyNutritionReview5(applyNutritionReview4(applyNutritionReview3(html.replace('</style>',CSS+'\n#view[data-screen=calculator] .calc-current-goal:empty{display:none}\n</style>')))));
+ return applyNutritionReview8(applyNutritionReview7(applyNutritionReview5(applyNutritionReview4(applyNutritionReview3(html.replace('</style>',CSS+'\n#view[data-screen=calculator] .calc-current-goal:empty{display:none}\n</style>'))))));
 }
 
 
@@ -110,6 +110,32 @@ function applyNutritionReview7(html){
  '#view#view#view#view[data-screen=rations] .np-instruction-copy :is(p,li,p strong,p b,p span){font-size:16px!important;font-weight:var(--ds-recipe-copy-weight,200)!important;line-height:1.34!important}',
  '#view#view#view#view[data-screen=rations] .np-instruction-copy p{margin:0 0 10px}',
  '#view#view#view#view[data-screen=rations] .np-instruction-copy p:last-child{margin-bottom:0}'
+ ].join('\n');
+ return html.replace('</style>','\n'+css+'\n</style>');
+}
+
+function applyNutritionReview8(html){
+ const replace=(a,b)=>{if(!html.includes(a))throw Error('Review 8 anchor: '+a.slice(0,100));html=html.replace(a,()=>b)};
+ replace('esc(heading)}</span><span class="np-instruction-chevron"', "esc(heading.replace(/^\\d+\\.\\s*/,''))}</span><span class=\"np-instruction-chevron\"");
+ replace('<a class="action outline np-help" href="https://t.me/alexahelpme_bot" target="_blank" rel="noopener noreferrer">Служба заботы ${arrow()}</a>','');
+ const start=html.indexOf('function npParagraphs(paras){'),end=html.indexOf('function npReading(',start);
+ if(start<0||end<0)throw Error('Review 8 prose anchor');
+ function npParagraphs(paras){return paras.map(p=>/^3 главных момента, которые влияют на норму калорий:?$/.test(p)?'<h3 class="np-key-heading">'+esc(p)+'</h3>':'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('')}
+ html=html.slice(0,start)+npParagraphs.toString()+'\n '+html.slice(end);
+ const note='Выбирайте любой способ приготовления мяса, рыбы или морепродуктов: можно отварить, потушить, обжарить или запечь. Гарнир приготовьте удобным для вас способом. Добавьте любимые специи по вкусу.';
+ replace("name.includes('Красное мясо с булгуром')?'<p class=\"np-ingredient-footnote\">Выбирайте любой способ приготовления мяса: можно отварить, потушить, обжарить или запечь. Булгур или рис приготовьте удобным для вас способом, добавьте любимые специи по вкусу.</p>':name.includes('Киноа с морепродуктами')?'<p class=\"np-ingredient-footnote\">Используйте любой понравившийся вам способ приготовления.</p>':''","!url&&/(мясо|рыб|морепродукт|говядин|баранин|телятин|куриц|индейк)/i.test(name)&&/(булгур|рис|киноа|греч|паст|картоф|гарнир|круп)/i.test(name)?'<p class=\"np-ingredient-footnote\">'+ "+JSON.stringify(note)+" +'</p>':''");
+ const t=html.indexOf('function fixTypography(root){'),te=html.indexOf('\n',t);
+ if(t<0||te<0)throw Error('Review 8 typography anchor');
+ function fixTypography(root){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){if(n.parentElement.closest('script,style,textarea,option,pre,code'))continue;n.nodeValue=n.nodeValue.replace(/(?<![\p{L}\p{N}])([авикосуя]|без|для|до|за|из|на|над|не|ни|об|от|по|под|при|про|со|во|ко|но|да|же|ли|бы|или|что|как|через|между) +(?=\S)/giu,'$1\u00a0').replace(/(?<![\p{L}\p{N}])(\d) +(?=\S)/gu,'$1\u00a0').replace(/(\d) +(?=(?:г|кг|мл|ккал|мин|минут|шт|см|порц\.)(?:[^а-яё]|$))/giu,'$1\u00a0')}}
+ html=html.slice(0,t)+fixTypography.toString()+html.slice(te);
+ replace("document.body.append(dialog);if(typeof dialog.showModal", "document.body.append(dialog);fixTypography(dialog);if(typeof dialog.showModal");
+ const css=[
+ '/* ST 3.4 · original nutrition final review 8 */',
+ '#view#view#view#view#view#view[data-screen=calculator] .np-key-heading{margin-top:16px}',
+ '#view#view#view#view#view[data-screen=rations] .np-instruction-copy :is(p,li,p strong,p b,p span){font-size:18px!important;line-height:1.34!important}',
+ '#view#view#view#view#view[data-screen=detail] .recipe-description .recipe-intro,#view#view#view#view#view[data-screen=detail] .recipe-instructions .recipe-steps p{font-size:16px!important;font-weight:var(--ds-recipe-copy-weight,200)!important}',
+ '#view#view#view#view#view :is(.np-reading-article,.np-instruction-copy,.np-ingredient-footnote,.recipe-description,.recipe-instructions){overflow-wrap:break-word;word-break:normal}',
+ '@media(max-width:350px){#view#view#view#view#view[data-screen=detail] .recipe-description .recipe-intro,#view#view#view#view#view[data-screen=detail] .recipe-instructions .recipe-steps p{font-size:15px!important}}'
  ].join('\n');
  return html.replace('</style>','\n'+css+'\n</style>');
 }
