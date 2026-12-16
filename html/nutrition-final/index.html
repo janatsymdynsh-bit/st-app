@@ -1140,7 +1140,6 @@ dialog.np-help-dialog button.np-dialog-close:focus-visible{color:#94586a!importa
 #view#view#view#view#view[data-screen=rations] .np-instruction-fold>summary{font-size:19px!important}
 #view#view[data-screen=calculator] #personal-calc>.np-field{margin:0 0 12px}
 @media(max-width:350px){#view#view#view#view#view#view[data-screen=calculator] .np-reading-article :is(p,li,p strong,p b,p span),#view#view#view#view#view[data-screen=rations] .np-instruction-copy :is(p,li,p strong,p b,p span),#view#view#view#view#view[data-screen=detail] .recipe-instructions .recipe-steps p,dialog.np-help-dialog p{font-size:15px!important}}
-
 /* ST 3.4 · original nutrition review 13 */
 #view#view#view#view#view#view#view[data-screen=calculator] .nutrition-surface input::placeholder{opacity:.42!important}
 #view#view#view#view#view[data-screen=calculator] .np-result{gap:0!important}
@@ -1179,6 +1178,7 @@ dialog.np-help-dialog button.np-dialog-close:focus-visible{color:#94586a!importa
 #view#view#view#view#view#view#view[data-screen=calculator] .np-age-confirm input[type=checkbox]:checked{background:var(--ds-wine-button)!important;border-color:var(--ds-wine-button)!important}
 #view#view#view#view#view#view#view[data-screen=calculator] .np-age-confirm input[type=checkbox]:checked::after{content:"";display:block;width:4px;height:8px;border:solid #fff7f2;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg);box-sizing:content-box}
 #view#view#view#view#view#view#view[data-screen=calculator] .np-age-confirm input[type=checkbox]:focus-visible{outline:2px solid var(--np-ink);outline-offset:3px}
+
 
 /* Calculator v2: existing calculator tokens */
 #view[data-screen=calculator] .np-v2-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px}#view[data-screen=calculator] .np-v2-heading h2{margin:0}#view[data-screen=calculator] .np-v2-adjust{display:grid;gap:8px;margin:12px 0}#view[data-screen=calculator] .np-v2-adjust .np-note{margin:0}#view[data-screen=calculator] .np-v2-controls{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:8px}#view[data-screen=calculator] .np-v2-controls button,#view[data-screen=calculator] .np-v2-reset{border:1px solid var(--np-line);color:var(--np-ink);background:transparent;border-radius:8px;min-height:34px;font:inherit;cursor:pointer}#view[data-screen=calculator] .np-v2-controls button:disabled,#view[data-screen=calculator] .np-v2-reset:disabled{opacity:.35;cursor:default}#view[data-screen=calculator] .np-v2-controls input{width:100%;min-width:0;accent-color:var(--np-ink)}#view[data-screen=calculator] .np-v2-scale,#view[data-screen=calculator] .np-v2-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}#view[data-screen=calculator] .np-v2-reset{padding:4px 10px;justify-self:start}#view[data-screen=calculator] .np-v2-final{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}#view[data-screen=calculator] .np-v2-final strong{font-size:28px;font-weight:500}#view[data-screen=calculator] .np-v2-basal{margin:8px 0;font-size:13px}#view[data-screen=calculator] #np-adjust-limit:empty,#view[data-screen=calculator] #np-macro-note:empty{display:none}
@@ -1353,7 +1353,7 @@ function npV2Unsaved(){document.getElementById('calorie-goal-status').textConten
 function npSetAdjust(value){
  if(!npSubmitted||!npSelectedGoal)return;
  const n=Number(value),min=npV2Min(npAuthorEnergy(personalDraft),npSelectedGoal);
- if(!Number.isInteger(n)||n<min||n>5)return;
+ if(!Number.isInteger(n)||n<min||n>5){const range=document.getElementById('np-adjust-range');range.value=String(npAdjust);return;}
  if(npAdjust!==n){npAdjust=n;npUpdateMacros();npV2Unsaved()}
 }
 function npUpdateMacros(){
@@ -1369,7 +1369,7 @@ function npUpdateMacros(){
  const r=selected?npGoalResult(energy,npSelectedGoal,npAdjust,+personalDraft.weight,p.value,f.value):null;
  personalResult=r?.valid?r.FINAL:null;
  const signed=n=>n>0?'+'+num(n):n<0?'−'+num(-n):'0';
- const range=get('np-adjust-range');range.min=String(selected?min:-5);range.value=String(npAdjust);range.disabled=!selected;
+ const range=get('np-adjust-range');range.min='-5';range.value=String(npAdjust);range.disabled=!selected;
  get('np-adjust-minus').disabled=!selected||npAdjust<=min;get('np-adjust-plus').disabled=!selected||npAdjust>=5;get('np-adjust-reset').disabled=!selected||npAdjust===0;
  get('np-adjust-percent').textContent=signed(npAdjust)+'%';
  set('np-final-result',r?.FINAL);get('np-adjust-diff').textContent=r?signed(r.FINAL-Math.round(r.TARGET))+' ккал':'—';
