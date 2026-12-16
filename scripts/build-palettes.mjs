@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { applyNutritionPreview, nutritionCSS } from './nutrition-preview.mjs';
 
 // Reference palette only. Original 3.4 is copied byte for byte.
 function mapReference(html){const exact={"f2ede6":"e2dfce","fff7f2":"fff7f2","1b090e":"1b0905","3b0f1a":"4c050d","66172e":"4c050d","210d15":"1b0905","67414d":"634b49","633747":"634b49","a94d65":"87515a","f1dce0":"e2dfce","dfc8cc":"c5d1d5","ead4d7":"c5d1d5","eadde0":"d4d5cf","ddc6cd":"95b1c7","c88d9e":"95b1c7","e4c6ce":"c5d1d5","bc7f92":"95b1c7"};function convert(rgb){const hex=rgb.map(n=>n.toString(16).padStart(2,"0")).join("");if(exact[hex])return [0,2,4].map(i=>parseInt(exact[hex].slice(i,i+2),16));const [r,g,b]=rgb;if(r<=g||r<=b||r-Math.min(g,b)<5||(r>=250&&g>=240))return rgb;const hue=(60*(g-b)/(r-Math.min(g,b))+360)%360;if(hue<300&&hue>15)return rgb;const L=.2126*r+.7152*g+.0722*b;if(L>=165){const t=Math.min(1,Math.max(0,(L-165)/80));return [149,177,199].map((n,i)=>Math.round(n+([226,223,206][i]-n)*t))}return [Math.min(255,Math.round(r*.92)),Math.round(g*.75),Math.round(b*.67)]}return html.replace(/#([0-9a-f]{8}|[0-9a-f]{6})(?![0-9a-f])/gi,(full,hex)=>"#"+convert([0,2,4].map(i=>parseInt(hex.slice(i,i+2),16))).map(n=>n.toString(16).padStart(2,"0")).join("")+hex.slice(6)).replace(/\b(rgb|rgba)\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(\s*(?:,[^)]*)?)\)/gi,(full,fn,r,g,b,tail)=>[r,g,b].some(n=>+n>255)?full:fn+"("+convert([+r,+g,+b]).join(",")+tail+")")}
@@ -85,7 +86,7 @@ function finalizePalette(html,slug){
   html=html.replace(/(flood-color|stop-color|fill|stroke)="#e2dfce"/gi,'$1="#F2EDE6"');
   if(slug==='flat')html=html.replace(/#e2dfce/gi,'#F2EDE6').replace(/#1b0905/gi,'#4C050D');
  }
- return html;
+ return html.replace('</style>',nutritionCSS+'</style>');
 }
 
 const palettes = {
@@ -93,7 +94,7 @@ const palettes = {
   "flat": "Светлая / тёмная тема · без градиента"
 };
 const originalSource = readFileSync('index.html','utf8');
-const source = applyCommonReview(originalSource);
+const source = applyNutritionPreview(applyCommonReview(originalSource));
 const assets = html => html.match(/data:[^"'\x60\s)]+/g)||[];
 rmSync('dist',{recursive:true,force:true});
 mkdirSync('dist',{recursive:true});
