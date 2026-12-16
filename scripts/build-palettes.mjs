@@ -90,6 +90,27 @@ function finalizePalette(html,slug){
  return html.replace('</style>',nutritionCSS+'</style>');
 }
 
+
+function applyPaletteNutritionReview(html,slug){
+ const close=html.indexOf('</style>');
+ const reviewed=applyNutritionReview(html);
+ const end=reviewed.indexOf('</style>');
+ if(close<0||end<close||reviewed.slice(0,close)!==html.slice(0,close))throw Error('Nutrition review CSS boundary changed');
+ let css=mapReference(reviewed.slice(close,end)).replace(/#e2dfce/gi,'#F2EDE6');
+ if(slug==='flat')css=flattenCSS(css);
+ const overrides=`
+html[data-palette] #view#view#view#view[data-screen=rations] .np-meal-group{--np-ramp-ink:#4C050D;--np-ramp:var(--ds-light-button)}
+html[data-palette] #view#view#view#view[data-screen=rations] .np-meal-group:nth-of-type(2){--np-ramp:#C5D1D5}
+html[data-palette] #view#view#view#view[data-screen=rations] .np-meal-group:nth-of-type(n+3){--np-ramp:#F2EDE6}
+html[data-palette] #view#view#view#view[data-screen=rations] .np-meal-group>summary{color:#4C050D!important}
+html[data-palette] #view#view#view#view[data-screen=rations] .nutrition-meal .np-macros{background:transparent!important}
+html[data-palette] #view#view#view#view[data-screen=rations] .nutrition-meal .np-macros>span{background:var(--ds-wine-button)!important;color:var(--ds-on-wine)!important}
+html[data-palette=flat] .shell #view#view#view#view#view:is([data-screen=rations],[data-screen=calculator]) .np-action{background:var(--ds-wine-button)!important;color:var(--ds-on-wine)!important}
+html[data-palette] #view#view#view#view#view#view#view[data-screen=calculator] .np-age-confirm input[type=checkbox]:checked{background:var(--ds-wine)!important;border-color:var(--ds-wine)!important}
+`;
+ return reviewed.slice(0,close)+css+overrides+reviewed.slice(end);
+}
+
 const palettes = {
   "gradient": "Бургунди · молочно-голубой градиент",
   "flat": "Светлая / тёмная тема · без градиента"
@@ -108,7 +129,7 @@ for (const [slug,label] of Object.entries(palettes)) {
    variant=variant.replace(/<body([^>]*)>/i,(tag)=>tag+flatLogoFilters);
    variant=variant.replace("</body>",flatOutlineScript+"</body>");
  }
- variant=finalizePalette(variant.replace('</style>',commonReviewCSS+'</style>'),slug);
+ variant=applyPaletteNutritionReview(finalizePalette(variant.replace('</style>',commonReviewCSS+'</style>'),slug),slug);
  assert.notEqual(variant,source);
  if(slug==='flat'){assert.ok(variant.includes('id="flat-theme-switch"'));assert.ok(variant.includes('data-theme="dark"'));assert.ok(variant.includes('st34-flat-theme'));}
  assert.deepEqual(assets(variant),assets(source),'Embedded assets must remain identical');
