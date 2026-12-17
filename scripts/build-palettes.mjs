@@ -133,6 +133,12 @@ html body #view#view#view#view#view#view#view#view input[type=range]::-moz-range
 /* Optical card spacing: preserve inline padding and specialized compact cards. */
 #view#view#view#view#view#view :is(.builder-form,.calc-estimate,.nutrition-surface):not(.summary-tile){padding-top:15px!important;padding-bottom:17px!important}
 #view#view#view#view#view#view :is(.builder-form,.calc-estimate,.nutrition-surface)>:last-child:not(button){margin-bottom:0}
+/* Interaction states: preserve palette colors and existing selected styles. */
+#view#view#view#view#view#view :is(button,a,input,select,textarea):focus-visible{outline:2px solid currentColor!important;outline-offset:3px}
+#view#view#view#view#view#view .scale-options input:focus-visible+span{outline:2px solid currentColor!important;outline-offset:2px}
+#view#view#view#view#view#view .recipe-heart svg{width:24px;height:24px;flex-shrink:0}
+#view#view#view#view#view#view .recipe-heart[aria-pressed=true] svg{fill:currentColor!important}
+#view#view#view#view#view#view button:disabled{opacity:.55;cursor:default}
 /* Typography rhythm: retain approved font sizes and families. */
 #view#view#view#view#view#view :is(.card,.np-section-heading) :is(h2,h3){line-height:1.2!important}
 #view#view#view#view#view#view :is(.nutrition-reading,.detail-copy,.np-instruction) p:not(.muted){line-height:1.45!important}
