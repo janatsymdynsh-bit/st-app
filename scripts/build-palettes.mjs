@@ -126,7 +126,7 @@ function applyWellnessHistory(html){
   let selected=today();
   const dateLabel=k=>Number(k.slice(-2))+' января';
   function history(){const e=entries[selected];return '<section class="card wellness-history"><h2>История самочувствия</h2><p class="muted">11–31 января · 21 день</p><div class="wellness-calendar">'+dates.map((k,i)=>'<button type="button" aria-label="'+dateLabel(k)+'" aria-pressed="'+(k===selected)+'" class="'+(entries[k]?'is-recorded':'')+'" onclick="npSelectWellnessDay('+i+')">'+(i+1)+'</button>').join('')+'</div><div class="wellness-history-entry"><h3>'+dateLabel(selected)+' · День '+(dates.indexOf(selected)+1)+'</h3>'+(e?'<div class="wellness-scales">'+measures.map(([id,label])=>'<div class="wellness-row"><span class="wellness-label">'+(id==='comfort'?'Физ. комфорт':id==='sleep'?'Сон':label)+'</span><span class="wellness-scale">'+Array.from({length:5},(_,i)=>'<i class="'+(i<e.values[id]?'on':'')+'"></i>').join('')+'</span><span class="wellness-score">'+e.values[id]+'<small>/5</small></span></div>').join('')+'</div><div class="wellness-history-note"><small>Моя заметка</small><p>'+esc(e.note||'Без заметки')+'</p></div>':'<p class="muted">Нет записи за этот день.</p>')+'</div></section>'}
-  window.npSelectWellnessDay=i=>{selected=dates[i];const node=document.querySelector('.wellness-history');if(node)node.outerHTML=history()};
+  window.npSelectWellnessDay=i=>{selected=dates[i];const node=document.querySelector('.wellness-history');if(node){const holder=document.createElement('div');holder.innerHTML=history();node.replaceChildren(...holder.firstElementChild.childNodes)}};
   window.npWellnessScreen=()=>{const k=today(),e=entries[k];return '<button class="back-btn" onclick="go(\'sections\')">← Разделы</button><h1>Дневник самочувствия</h1><form class="card diary-form" onsubmit="saveWellness(event)"><div class="tag">'+dateLabel(k)+(k!==localDate()?' · демо':'')+'</div><h2>Как ты сегодня себя чувствуешь?</h2>'+scales(e?e.values:{})+'<label for="diary-note" class="muted">Твои мысли и ощущения</label><textarea id="diary-note" rows="4" placeholder="Что хочется отметить?">'+esc(e?e.note:'')+'</textarea><button class="action blue" type="submit">Сохранить запись</button><p class="muted" id="diary-status" aria-live="polite"></p></form>'+history()};
   window.npSaveWellness=e=>{e.preventDefault();const k=today();wellbeing=valuesFrom(e.target);wellnessSaved=true;diaryNote=document.getElementById('diary-note').value;entries[k]={values:wellbeing,note:diaryNote};selected=k;const ok=storeDemo('wellnessHistoryV1',entries);storeDemo('wellbeing',wellbeing);document.querySelector('.wellness-history').outerHTML=history();document.getElementById('diary-status').textContent=ok?'Запись сохранена на этом устройстве.':'Запись сохранена в текущем сеансе.'};
  }
@@ -152,6 +152,14 @@ html body #view#view#view#view#view#view#view#view input[type=range]::-moz-range
 /* Optical card spacing: preserve inline padding and specialized compact cards. */
 #view#view#view#view#view#view :is(.builder-form,.calc-estimate,.nutrition-surface):not(.summary-tile){padding-top:15px!important;padding-bottom:17px!important}
 #view#view#view#view#view#view :is(.builder-form,.calc-estimate,.nutrition-surface)>:last-child:not(button){margin-bottom:0}
+/* Diary history remains readable on the milk background, including after date selection. */
+#view#view#view#view#view#view .wellness-history{background:#F2EDE6!important;color:#3B0F1A!important;--glass-ink:#3B0F1A!important;--glass-muted:#67414D!important;--glass-line:#C5A2AC!important;border:1px solid #C5A2AC!important}
+#view#view#view#view#view#view .wellness-history :is(h2,h3,p,small,.wellness-label,.wellness-score){color:#3B0F1A!important}
+#view#view#view#view#view#view .wellness-calendar button:not([aria-pressed=true]){color:#3B0F1A!important;border-color:#C5A2AC!important}
+#view#view#view#view#view#view .wellness-history .wellness-scale i{background:#D9C6CA!important}
+#view#view#view#view#view#view .wellness-history .wellness-scale i.on{background:#66172E!important}
+#view#view#view#view#view#view .diary-form #diary-status:empty{display:none!important;margin:0!important;padding:0!important}
+#view#view#view#view#view#view .diary-form>button.action{margin-bottom:0!important}
 /* Interaction states: preserve palette colors and existing selected styles. */
 #view#view#view#view#view#view :is(button,a,input,select,textarea):focus-visible{outline:2px solid currentColor!important;outline-offset:3px}
 #view#view#view#view#view#view .scale-options input:focus-visible+span{outline:2px solid currentColor!important;outline-offset:2px}
