@@ -147,7 +147,7 @@ html body #view#view#view#view#view#view#view#view input[type=range]::-moz-range
 #view#view#view#view#view#view :is(.card,.profile-form):not(button):not(.favorite-row):not(.summary-tile){padding-top:15px!important;padding-bottom:17px!important}
 #view#view#view#view#view#view :is(.favorite-row,.experiment-task){padding-top:12px!important;padding-bottom:14px!important}
 /* Home card optical spacing */
-#view#view#view#view#view#view[data-screen=home] .summary-tile{padding-top:14px!important;padding-bottom:16px!important}
+#view#view#view#view#view#view[data-screen=home] .summary-tile{padding-top:12px!important;padding-bottom:16px!important}
 /* Approved control geometry: exclude compact and non-text controls. */
 #view#view#view#view#view#view :is(.np-recipe-link,.np-diary-add){min-height:48px!important;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center}
 #view#view#view#view#view#view .back-btn{min-height:40px!important;box-sizing:border-box;align-items:center}
