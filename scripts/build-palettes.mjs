@@ -116,6 +116,39 @@ const reviewGeometryCSS = "\n/* Nutrition color review: shared geometry, no chan
 const reviewColorsCSS = "\n/* Nutrition color review: milk/blue gradient. */\nhtml[data-palette=gradient] .shell #view#view#view#view#view#view#view[data-screen=calculator] :is(.personal-calc,#personal-estimate,#np-age-estimate).nutrition-surface,\nhtml[data-palette=gradient] .shell #view#view#view#view#view#view#view[data-screen=rations] :is(.np-level,.np-number){background:linear-gradient(145deg,#F2EDE6,#E7E8E2 65%,#DCE2E2)!important}\nhtml[data-palette=gradient] .shell #view#view#view#view#view#view#view[data-screen=calculator] .personal-calc :is(input:not([type=range]):not([type=checkbox]),select){background:#F2EDE6!important}\nhtml[data-palette=gradient] .shell #view#view#view#view#view#view#view[data-screen=rations] .nutrition-meal .np-macros>span{background:var(--ds-light-button)!important;color:#4C050D!important;border:1px solid #4C050D30!important}\nhtml[data-palette=gradient] .shell #view#view#view#view#view#view#view[data-screen=rations] .nutrition-meal .np-macros>span :is(strong,small){color:#4C050D!important}\nhtml[data-palette=gradient] .shell #view#view#view#view#view#view#view[data-screen=rations] .nutrition-meal .np-recipe-link{background:var(--ds-light-button)!important;color:#4C050D!important}\n/* Nutrition color review: flat light and dark themes. */\nhtml[data-palette=flat][data-theme] .shell #view#view#view#view#view#view#view[data-screen=calculator] .calc-estimate{border:0!important;box-shadow:none!important}\nhtml[data-palette=flat][data-theme] .shell #view#view#view#view#view#view#view[data-screen=calculator] .np-results .np-result{border:0!important;color:#F2EDE6!important;box-shadow:none!important}\nhtml[data-palette=flat][data-theme] .shell #view#view#view#view#view#view#view[data-screen=calculator] .np-results .np-result :is(strong,small){color:#F2EDE6!important}\nhtml[data-palette=flat][data-theme] .shell #view#view#view#view#view#view#view[data-screen=calculator] .calc-estimate :is(#save-calorie-goal,.np-age-goal-panel .action){background:#4C050D!important;color:#F2EDE6!important;border:0!important}\nhtml[data-palette=flat][data-theme] .shell #view#view#view#view#view#view#view[data-screen=rations] :is(.np-level,.np-number){background:#95B1C7!important;color:#F2EDE6!important;--glass-ink:#F2EDE6!important;--glass-muted:#F2EDE6!important;border:0!important;box-shadow:none!important}\nhtml[data-palette=flat][data-theme] .shell #view#view#view#view#view#view#view[data-screen=rations] :is(.np-level,.np-number) :is(strong,small,span,svg){color:#F2EDE6!important}\nhtml[data-palette=flat][data-theme=light] .shell #view#view#view#view#view#view#view[data-screen=rations] .np-meal-group>summary{border:0!important;box-shadow:none!important}\nhtml[data-palette=flat][data-theme=light] .shell #view#view#view#view#view#view#view[data-screen=rations] .np-meal-group:last-of-type>summary{border:1px solid #4C050D65!important}\nhtml[data-palette=flat][data-theme] .shell #view#view#view#view#view#view#view[data-screen=rations] .nutrition-meal .np-recipe-link{background:#95B1C7!important;color:#F2EDE6!important}\nhtml[data-palette=flat][data-theme] .shell #view#view#view#view#view#view#view[data-screen=rations] .nutrition-meal .np-diary-add{background:#4C050D!important;color:#F2EDE6!important}\nhtml[data-palette=flat][data-theme=light] .shell #view#view#view#view#view#view#view[data-screen=rations] .nutrition-meal .np-macros>span{background:#95B1C7!important;color:#F2EDE6!important;border:0!important}\nhtml[data-palette=flat][data-theme=light] .shell #view#view#view#view#view#view#view[data-screen=rations] .nutrition-meal .np-macros>span :is(strong,small){color:#F2EDE6!important}\n\n/* Final color review: builder, recipe action, result frame and dark macros. */\nhtml[data-palette=gradient] .shell #view#view#view#view#view#view#view[data-screen=builder] :is(.builder-form.card,.builder-summary.card){background:linear-gradient(145deg,#F2EDE6,#E7E8E2 65%,#DCE2E2)!important;--glass-ink:#4C050D!important;--glass-muted:#4C050D!important;--glass-line:#4C050D45!important;color:#4C050D!important;border-color:#4C050D45!important}\nhtml[data-palette=gradient] .shell #view#view#view#view#view#view#view[data-screen=builder] .builder-form.card :is(input,select){background:#F2EDE6!important;color:#4C050D!important;border:1px solid #4C050D45!important}\nhtml[data-palette=flat][data-theme] .shell #view#view#view#view#view#view#view[data-screen=builder] :is(.builder-form.card,.builder-summary.card){background:#F2EDE6!important;--glass-ink:#4C050D!important;--glass-muted:#4C050D!important;--glass-line:#4C050D65!important;color:#4C050D!important;border:1px solid #4C050D65!important}\nhtml[data-palette=flat][data-theme] .shell #view#view#view#view#view#view#view[data-screen=builder] .builder-form.card :is(input,select){background:#F2EDE6!important;color:#4C050D!important;border:1px solid #4C050D65!important;color-scheme:light}\nhtml[data-palette=flat][data-theme] .shell #view#view#view#view#view#view#view[data-screen=builder] .builder-form.card .action{background:#95B1C7!important;color:#F2EDE6!important;border:0!important}\nhtml[data-palette=flat][data-theme=light] .shell #view#view#view#view#view#view#view[data-screen=calculator] .calc-estimate{border:1px solid #4C050D65!important}\nhtml[data-palette=flat][data-theme=dark] .shell #view#view#view#view#view#view#view[data-screen=rations] .nutrition-meal .np-macros>span{background:#95B1C7!important;color:#F2EDE6!important;border:0!important}\nhtml[data-palette=flat][data-theme=dark] .shell #view#view#view#view#view#view#view[data-screen=rations] .nutrition-meal .np-macros>span :is(strong,small){color:#F2EDE6!important}\n";
 function applyReviewGeometry(html){return html.replace('</style>',reviewGeometryCSS+'</style>');}
 
+function applyRationFavorites(html){
+ const replace=(a,b)=>{if(!html.includes(a))throw Error('Ration favorites anchor: '+a);html=html.replace(a,()=>b)};
+ function npRationFavoriteRuntime(){
+  const raw=readDemo('rationFavorites',[]);
+  const saved=new Set(Array.isArray(raw)?raw.filter(k=>typeof k==='string'&&/^\d+:\d+$/.test(k)):[]);
+  let pending=null;
+  const key=(level,n)=>level+':'+n;
+  const valid=(level,n)=>nutritionData.levels.includes(level)&&Number.isInteger(n)&&n>=1&&n<=13;
+  function label(on){return on?'Удалить рацион из избранного':'Добавить рацион в избранное'}
+  function heading(){const on=saved.has(key(rationLevel,rationNumber));return `<div class="np-ration-heading"><h1>Рацион ${rationNumber}</h1><button type="button" class="recipe-heart np-ration-heart" aria-label="${label(on)}" aria-pressed="${on}" onclick="npToggleRationFavorite(this)">${uiIcon(moduleIcons[13])}</button></div>`}
+  function toggle(btn){if(!valid(rationLevel,rationNumber))return;const k=key(rationLevel,rationNumber);if(saved.has(k))saved.delete(k);else saved.add(k);storeDemo('rationFavorites',[...saved]);const on=saved.has(k);btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',label(on))}
+  function rows(){return [...saved].map(k=>k.split(':').map(Number)).filter(([level,n])=>valid(level,n)).map(([level,n])=>`<button type="button" class="card favorite-row np-favorite-ration" onclick="npOpenFavoriteRation(${level},${n})"><span>Рацион №${n} на ${level} ккал</span>${arrow()}</button>`).join('')||'<div class="card favorite-empty">Здесь появятся сохранённые рационы.</div>'}
+  function open(level,n){if(!valid(level,n))return;pending=[level,n];go('rations')}
+  function restore(to){if(to==='rations'&&pending){[rationLevel,rationNumber]=pending;rationInstructions=false;pending=null}}
+  return {heading,toggle,rows,open,restore};
+ }
+ replace('function nutritionRations(){',npRationFavoriteRuntime.toString()+'\n const npRationFavorites=npRationFavoriteRuntime();\n Object.assign(window,{npToggleRationFavorite:npRationFavorites.toggle,npOpenFavoriteRation:npRationFavorites.open,npFavoriteRationRows:npRationFavorites.rows});\n function nutritionRations(){');
+ replace('<h1>Рацион 1</h1>', '${npRationFavorites.heading()}');
+ replace('<h1>Рацион ${rationNumber}</h1><section', '${npRationFavorites.heading()}<section');
+ replace("'<div class=\"card favorite-empty\">Избранные рационы появятся после загрузки рационов.</div>'", 'window.npFavoriteRationRows()');
+ replace("if(to!=='detail')window.npReturnToRation=false};","if(to!=='detail')window.npReturnToRation=false;npRationFavorites.restore(to)};");
+ const css=`\n/* Ration favorites: same heart as recipe catalogue; existing favorite card. */
+#view[data-screen=rations] .np-ration-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+#view[data-screen=rations] .np-ration-heading h1{margin:0!important;min-width:0}
+#view[data-screen=rations] .np-ration-heart{background:transparent!important;border:0!important;box-shadow:none!important;color:#F2EDE6!important}
+#view[data-screen=rations] .np-ration-heart[aria-pressed=true] svg{fill:currentColor!important}
+html[data-palette=flat][data-theme=light] #view[data-screen=rations] .np-ration-heart{color:#4C050D!important}
+#view[data-screen=rations] .np-ration-heart:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#view[data-screen=favorites] .np-favorite-ration{text-align:left;min-height:54px}
+`;
+ return html.replace('</style>',css+'</style>');
+}
+
 const palettes = {
   "gradient": "Бургунди · молочно-голубой градиент",
   "flat": "Светлая / тёмная тема · без градиента"
@@ -125,7 +158,7 @@ const source = applyNutritionPreview(applyCommonReview(originalSource));
 const assets = html => html.match(/data:[^"'\x60\s)]+/g)||[];
 rmSync('dist',{recursive:true,force:true});
 mkdirSync('dist',{recursive:true});
-writeFileSync('dist/index.html',applyCalculatorV2(applyReviewGeometry(applyNutritionReview(finalizePalette(source.replace('</style>',commonReviewCSS+'</style>'),'original')))));
+writeFileSync('dist/index.html',applyRationFavorites(applyCalculatorV2(applyReviewGeometry(applyNutritionReview(finalizePalette(source.replace('</style>',commonReviewCSS+'</style>'),'original'))))));
 for (const [slug,label] of Object.entries(palettes)) {
  let variant = makeVariant(source,slug,label,sharedCSS,gradientCSS);
  if(slug==='gradient'){variant=variant.replace("</style>",gradientReviewCSS+"</style>");variant=variant.replace(/<body([^>]*)>/i,(tag)=>tag+flatLogoFilters);}
@@ -134,7 +167,7 @@ for (const [slug,label] of Object.entries(palettes)) {
    variant=variant.replace(/<body([^>]*)>/i,(tag)=>tag+flatLogoFilters);
    variant=variant.replace("</body>",flatOutlineScript+"</body>");
  }
- variant=applyCalculatorV2(applyPaletteNutritionReview(finalizePalette(variant.replace('</style>',commonReviewCSS+'</style>'),slug),slug));
+ variant=applyRationFavorites(applyCalculatorV2(applyPaletteNutritionReview(finalizePalette(variant.replace('</style>',commonReviewCSS+'</style>'),slug),slug)));
  assert.notEqual(variant,source);
  if(slug==='flat'){assert.ok(variant.includes('id="flat-theme-switch"'));assert.ok(variant.includes('data-theme="dark"'));assert.ok(variant.includes('st34-flat-theme'));}
  assert.deepEqual(assets(variant),assets(source),'Embedded assets must remain identical');
@@ -142,5 +175,5 @@ for (const [slug,label] of Object.entries(palettes)) {
  writeFileSync('dist/'+slug+'/index.html',variant);
  console.log('Built /'+slug+'/ — '+label);
 }
-assert.equal(readFileSync('dist/index.html','utf8'),applyCalculatorV2(applyReviewGeometry(applyNutritionReview(finalizePalette(source.replace('</style>',commonReviewCSS+'</style>'),'original')))));
+assert.equal(readFileSync('dist/index.html','utf8'),applyRationFavorites(applyCalculatorV2(applyReviewGeometry(applyNutritionReview(finalizePalette(source.replace('</style>',commonReviewCSS+'</style>'),'original'))))));
 assert.deepEqual(assets(source),assets(originalSource));
