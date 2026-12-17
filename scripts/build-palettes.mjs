@@ -126,6 +126,14 @@ html body #view#view#view#view#view#view#view#view input[type=range]::-moz-range
 #view .experiment-task-copy{flex:1;min-width:0}
 #view .experiment-task-mark{display:grid;place-items:center;flex:0 0 24px;height:24px;border-radius:8px;background:#66172E!important;color:#F2EDE6!important;font-size:15px;line-height:1}
 #view#view#view#view#view#view :is(button.action,a.action):not(.recipe-favorite){box-sizing:border-box!important;min-height:48px!important;height:auto!important;padding-block:10px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;line-height:1.2!important}
+/* Approved control geometry: exclude compact and non-text controls. */
+#view#view#view#view#view#view :is(.np-recipe-link,.np-diary-add){min-height:48px!important;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center}
+#view#view#view#view#view#view .back-btn{min-height:40px!important;box-sizing:border-box;align-items:center}
+#view#view#view#view#view#view :is(input:not([type]),input:is([type=text],[type=number],[type=email],[type=tel],[type=password],[type=date],[type=search]),select):not(.portion-stepper input){min-height:48px!important;box-sizing:border-box}
+#view#view#view#view#view#view :is(.recipe-toolbar input,input[type=search]){min-height:44px!important}
+#view#view#view#view#view#view .portion-stepper input{height:32px!important;min-height:32px!important}
+#view#view#view#view#view#view .builder-form label :is(input,select){margin-top:6px!important}
+@media(max-width:767px){#view#view#view#view#view#view :is(input:not([type]),input:is([type=text],[type=number],[type=email],[type=tel],[type=password],[type=date],[type=search]),select,textarea):not(.portion-stepper input){font-size:16px!important}}
 /* Original palette only: builder card spacing and save action. */
 #view#view#view#view#view#view#view[data-screen=builder] .builder-form>p.muted:last-child{margin-bottom:0!important}
 
