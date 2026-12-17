@@ -154,13 +154,13 @@ html body #view#view#view#view#view#view#view#view input[type=range]::-moz-range
 #view#view#view#view#view#view :is(.builder-form,.calc-estimate,.nutrition-surface)>:last-child:not(button){margin-bottom:0}
 #view#view#view#view#view#view .wellness-history{padding:15px 16px 17px!important}
 #view#view#view#view#view#view .wellness-history>p:first-child{margin:0!important}
-#view#view#view#view#view#view .wellness-history-heading{font-size:19px!important;font-weight:600!important;line-height:1.2!important;color:#3B0F1A!important;margin:24px 0 16px!important}
+#view#view#view#view#view#view :is(.wellness-history-heading,.wellness-history-date){font-family:inherit!important;font-size:19px!important;font-weight:600!important;font-stretch:normal!important;font-variation-settings:normal!important;letter-spacing:-.2px!important;line-height:1.2!important;color:#3B0F1A!important}#view#view#view#view#view#view .wellness-history-heading{font-size:23px!important;margin:32px 0 8px!important}#view#view#view#view#view#view .wellness-history-heading+.wellness-history{margin-top:0!important}
 #view#view#view#view#view#view .wellness-history-entry h3{font-family:inherit!important;font-stretch:normal!important;font-weight:600!important;font-size:21px!important;letter-spacing:-.2px!important;line-height:1.2!important;margin:0 0 12px!important}
 #view#view#view#view#view#view .wellness-history .wellness-label svg{width:18px;height:18px;flex-shrink:0}
 #view#view#view#view#view#view>h1:has(+.card){margin-bottom:16px!important}
 #view#view#view#view#view#view>h1+.card{margin-top:0!important}
 #view#view#view#view#view#view .wellness-history-entry h3{font-stretch:normal!important;font-variation-settings:normal!important;font-weight:600!important;font-size:21px!important}
-#view#view#view#view#view#view .wellness-history-date{font-size:21px!important;font-weight:600!important;line-height:1.2!important;margin:0 0 12px!important}
+#view#view#view#view#view#view .wellness-history-date{margin:0 0 12px!important}
 /* Diary history remains readable on the milk background, including after date selection. */
 #view#view#view#view#view#view .wellness-history{background:#F2EDE6!important;color:#3B0F1A!important;--glass-ink:#3B0F1A!important;--glass-muted:#67414D!important;--glass-line:#C5A2AC!important;border:1px solid #C5A2AC!important}
 #view#view#view#view#view#view .wellness-history :is(h2,h3,p,small,.wellness-label,.wellness-score){color:#3B0F1A!important}
