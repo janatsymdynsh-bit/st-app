@@ -133,6 +133,9 @@ html body #view#view#view#view#view#view#view#view input[type=range]::-moz-range
 /* Optical card spacing: preserve inline padding and specialized compact cards. */
 #view#view#view#view#view#view :is(.builder-form,.calc-estimate,.nutrition-surface):not(.summary-tile){padding-top:15px!important;padding-bottom:17px!important}
 #view#view#view#view#view#view :is(.builder-form,.calc-estimate,.nutrition-surface)>:last-child:not(button){margin-bottom:0}
+/* Approved card spacing by category. */
+#view#view#view#view#view#view :is(.card,.profile-form):not(button):not(.favorite-row):not(.summary-tile){padding-top:15px!important;padding-bottom:17px!important}
+#view#view#view#view#view#view :is(.favorite-row,.experiment-task){padding-top:12px!important;padding-bottom:14px!important}
 /* Home card optical spacing */
 #view#view#view#view#view#view[data-screen=home] .summary-tile{padding-top:14px!important;padding-bottom:16px!important}
 /* Approved control geometry: exclude compact and non-text controls. */
