@@ -133,6 +133,10 @@ html body #view#view#view#view#view#view#view#view input[type=range]::-moz-range
 /* Optical card spacing: preserve inline padding and specialized compact cards. */
 #view#view#view#view#view#view :is(.builder-form,.calc-estimate,.nutrition-surface):not(.summary-tile){padding-top:15px!important;padding-bottom:17px!important}
 #view#view#view#view#view#view :is(.builder-form,.calc-estimate,.nutrition-surface)>:last-child:not(button){margin-bottom:0}
+/* Typography rhythm: retain approved font sizes and families. */
+#view#view#view#view#view#view :is(.card,.np-section-heading) :is(h2,h3){line-height:1.2!important}
+#view#view#view#view#view#view :is(.nutrition-reading,.detail-copy,.np-instruction) p:not(.muted){line-height:1.45!important}
+#view#view#view#view#view#view :is(.nutrition-reading,.np-instruction)>p:last-child{margin-bottom:0!important}
 /* Approved card spacing by category. */
 #view#view#view#view#view#view :is(.card,.profile-form):not(button):not(.favorite-row):not(.summary-tile){padding-top:15px!important;padding-bottom:17px!important}
 #view#view#view#view#view#view :is(.favorite-row,.experiment-task){padding-top:12px!important;padding-bottom:14px!important}
