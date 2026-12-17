@@ -130,6 +130,9 @@ html body #view#view#view#view#view#view#view#view input[type=range]::-moz-range
 #view#view#view#view#view#view[data-screen=calculator] .np-goal-row:has(.np-clear-goal[hidden]){display:none!important}
 #view#view#view#view#view#view[data-screen=calculator]>h1:has(+.np-goal-row .np-clear-goal[hidden]){margin-bottom:16px!important}
 #view#view#view#view#view#view[data-screen=home] .summary-diary .wellness-scales{margin-bottom:0!important}
+/* Optical card spacing: preserve inline padding and specialized compact cards. */
+#view#view#view#view#view#view :is(.builder-form,.calc-estimate,.nutrition-surface):not(.summary-tile){padding-top:15px!important;padding-bottom:17px!important}
+#view#view#view#view#view#view :is(.builder-form,.calc-estimate,.nutrition-surface)>:last-child:not(button){margin-bottom:0}
 /* Home card optical spacing */
 #view#view#view#view#view#view[data-screen=home] .summary-tile{padding-top:14px!important;padding-bottom:16px!important}
 /* Approved control geometry: exclude compact and non-text controls. */
