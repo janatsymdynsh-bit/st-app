@@ -125,26 +125,25 @@ function applyRationFavorites(html){
   const key=(level,n)=>level+':'+n;
   const valid=(level,n)=>nutritionData.levels.includes(level)&&Number.isInteger(n)&&n>=1&&n<=13;
   function label(on){return on?'Удалить рацион из избранного':'Добавить рацион в избранное'}
-  function heading(){const on=saved.has(key(rationLevel,rationNumber));return `<div class="np-ration-heading"><h1>Рацион ${rationNumber}</h1><button type="button" class="recipe-heart np-ration-heart" aria-label="${label(on)}" aria-pressed="${on}" onclick="npToggleRationFavorite(this)">${uiIcon(moduleIcons[13])}</button></div>`}
+  function heart(){const on=saved.has(key(rationLevel,rationNumber));return `<button type="button" class="recipe-heart np-ration-heart" aria-label="${label(on)}" aria-pressed="${on}" onclick="npToggleRationFavorite(this)">${uiIcon(moduleIcons[13])}</button>`}
   function toggle(btn){if(!valid(rationLevel,rationNumber))return;const k=key(rationLevel,rationNumber);if(saved.has(k))saved.delete(k);else saved.add(k);storeDemo('rationFavorites',[...saved]);const on=saved.has(k);btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',label(on))}
   function rows(){return [...saved].map(k=>k.split(':').map(Number)).filter(([level,n])=>valid(level,n)).map(([level,n])=>`<button type="button" class="card favorite-row np-favorite-ration" onclick="npOpenFavoriteRation(${level},${n})"><span>Рацион №${n} на ${level} ккал</span>${arrow()}</button>`).join('')||'<div class="card favorite-empty">Здесь появятся сохранённые рационы.</div>'}
   function open(level,n){if(!valid(level,n))return;pending=[level,n];go('rations')}
   function restore(to){if(to==='rations'&&pending){[rationLevel,rationNumber]=pending;rationInstructions=false;pending=null}}
-  return {heading,toggle,rows,open,restore};
+  return {heart,toggle,rows,open,restore};
  }
  replace('function nutritionRations(){',npRationFavoriteRuntime.toString()+'\n const npRationFavorites=npRationFavoriteRuntime();\n Object.assign(window,{npToggleRationFavorite:npRationFavorites.toggle,npOpenFavoriteRation:npRationFavorites.open,npFavoriteRationRows:npRationFavorites.rows});\n function nutritionRations(){');
- replace('<h1>Рацион 1</h1>', '${npRationFavorites.heading()}');
- replace('<h1>Рацион ${rationNumber}</h1><section', '${npRationFavorites.heading()}<section');
+ replace('<h1>Рацион 1</h1>', '<h1>Рацион 1${npRationFavorites.heart()}</h1>');
+ replace('<h1>Рацион ${rationNumber}</h1><section', '<h1>Рацион ${rationNumber}${npRationFavorites.heart()}</h1><section');
  replace("'<div class=\"card favorite-empty\">Избранные рационы появятся после загрузки рационов.</div>'", 'window.npFavoriteRationRows()');
  replace("if(to!=='detail')window.npReturnToRation=false};","if(to!=='detail')window.npReturnToRation=false;npRationFavorites.restore(to)};");
  const css=`\n/* Ration favorites: same heart as recipe catalogue; existing favorite card. */
-#view[data-screen=rations] .np-ration-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
-#view[data-screen=rations] .np-ration-heading h1{margin:0!important;min-width:0}
-#view[data-screen=rations] .np-ration-heart{background:transparent!important;border:0!important;box-shadow:none!important;color:#F2EDE6!important}
+#view[data-screen=rations]>h1:has(>.np-ration-heart){position:relative;padding-inline-end:48px}
+#view[data-screen=rations]>h1>.np-ration-heart{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);margin:0;padding:0;background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important}
 #view[data-screen=rations] .np-ration-heart[aria-pressed=true] svg{fill:currentColor!important}
-html[data-palette=flat][data-theme=light] #view[data-screen=rations] .np-ration-heart{color:#4C050D!important}
 #view[data-screen=rations] .np-ration-heart:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-#view[data-screen=favorites] .np-favorite-ration{text-align:left;min-height:54px}
+#view[data-screen=favorites] .favorite-row.np-favorite-ration{text-align:left!important;min-height:54px;padding:12px 14px!important}
+#view[data-screen=favorites] .favorite-row.np-favorite-ration>span{text-align:left!important;justify-self:start}
 `;
  return html.replace('</style>',css+'</style>');
 }
