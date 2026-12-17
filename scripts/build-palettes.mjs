@@ -127,7 +127,7 @@ function applyRationFavorites(html){
   function label(on){return on?'Удалить рацион из избранного':'Добавить рацион в избранное'}
   function heart(){const on=saved.has(key(rationLevel,rationNumber));return `<button type="button" class="recipe-heart np-ration-heart" aria-label="${label(on)}" aria-pressed="${on}" onclick="npToggleRationFavorite(this)">${uiIcon(moduleIcons[13])}</button>`}
   function toggle(btn){if(!valid(rationLevel,rationNumber))return;const k=key(rationLevel,rationNumber);if(saved.has(k))saved.delete(k);else saved.add(k);storeDemo('rationFavorites',[...saved]);const on=saved.has(k);btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',label(on))}
-  function rows(){return [...saved].map(k=>k.split(':').map(Number)).filter(([level,n])=>valid(level,n)).map(([level,n])=>`<button type="button" class="card favorite-row np-favorite-ration" onclick="npOpenFavoriteRation(${level},${n})"><span>Рацион №${n} на ${level} ккал</span>${arrow()}</button>`).join('')||'<div class="card favorite-empty">Здесь появятся сохранённые рационы.</div>'}
+  function rows(){return [...saved].map(k=>k.split(':').map(Number)).filter(([level,n])=>valid(level,n)).map(([level,n])=>`<button type="button" class="card favorite-row np-favorite-ration" onclick="npOpenFavoriteRation(${level},${n})"><span>Рацион ${n} на ${level} ккал</span>${arrow()}</button>`).join('')||'<div class="card favorite-empty">Здесь появятся сохранённые рационы.</div>'}
   function open(level,n){if(!valid(level,n))return;pending=[level,n];go('rations')}
   function restore(to){if(to==='rations'&&pending){[rationLevel,rationNumber]=pending;rationInstructions=false;pending=null}}
   return {heart,toggle,rows,open,restore};
@@ -144,6 +144,10 @@ function applyRationFavorites(html){
 #view[data-screen=rations] .np-ration-heart:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 #view[data-screen=favorites] .favorite-row.np-favorite-ration{text-align:left!important;min-height:54px;padding:12px 14px!important}
 #view[data-screen=favorites] .favorite-row.np-favorite-ration>span{text-align:left!important;justify-self:start}
+/* Halve only the gap below the ration energy, preserve the line-to-card gap. */
+#view#view#view#view[data-screen=rations]>.np-ration-lead:has(+.np-ration-rule){margin-bottom:6px}
+#view#view#view#view[data-screen=rations]>.np-ration-lead:has(+.np-ration-rule) .np-large{margin-bottom:7px}
+#view#view#view#view[data-screen=rations]>.np-ration-lead+.np-ration-rule{margin-top:5px}
 `;
  return html.replace('</style>',css+'</style>');
 }
