@@ -46,6 +46,8 @@ export function applyCalculatorV2(html){
  replace('const energy=npAuthorEnergy(personalDraft);if(!Number.isFinite(energy.maintenance)||energy.maintenance<=0)return;','npAdjust=0;const energy=npAuthorEnergy(personalDraft);if(!energy)return;');
  replace('savedDailyGoal=data.value;const ok=storeDemo','savedDailyGoal=data.value;storeDemo("dailyCalorieGoalV2",null);const ok=storeDemo');
  replace('npSelectAgeGoal,npSyncAgeGoal,npSaveAgeGoal});','npSelectAgeGoal,npSyncAgeGoal,npSaveAgeGoal,npSetAdjust,npGetAdjust:()=>npAdjust,npSaveV2,npV2Unsaved});npRestoreV2();');
+ html=html.replace('</p><form class="card builder-form personal-calc nutrition-surface"', '</p><button type="button" class="action np-clear-goal" onclick="npClearSavedGoal()">Сбросить цель</button><form class="card builder-form personal-calc nutrition-surface"');
+ html=html.replace('npRestoreV2();','npRestoreV2();window.npClearSavedGoal=function(){savedDailyGoal=0;storeDemo("dailyCalorieGoal",0);storeDemo("dailyCalorieGoalV2",null);npSelectedGoal=null;npAdjust=0;npSubmitted=false;personalResult=null;npResetAgeGoal();render();};');
  const start=html.indexOf('<section class="card calc-estimate nutrition-surface" id="personal-estimate"'),end=html.indexOf('</section>',start);
  if(start<0||end<0)throw Error('markup anchor');
  let block=html.slice(start,end);
