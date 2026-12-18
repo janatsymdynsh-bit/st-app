@@ -168,8 +168,8 @@ function applyWellnessHistory(html){
 }
 
 function applyReviewGeometry(html){
-html=html.replace(/(case 'material':return[^\n]+)<\/div>`;/, '$1</div>`+(materialIndex===3?listRow("Чат с психологом","",icons.chat,"alert(\\\'Ссылка пока не подключена\\\')"):"");'); 
-html=html.replace('nearbyPanel()}<div class="module-list">${[5,0,4]', 'nearbyPanel()}<div class="module-list">${listRow("Канал потока","",icons.chat,"alert(\'Ссылка пока не подключена\')")}${listRow("Чат с психологом","",icons.chat,"alert(\'Ссылка пока не подключена\')")}${[5,0,4]');
+html=html.replace(/(case 'material':return[^\n]+)<\/div>`;/, "$1</div>`+(materialIndex===3?listRow('Чат с психологом','',icons.chat,\"alert('Ссылка пока не подключена')\"):'');");
+html=html.replace('nearbyPanel()}<div class="module-list">${[5,0,4]', "nearbyPanel()}<div class=\"module-list\">${listRow('Канал потока','',icons.chat,\"alert('Ссылка пока не подключена')\")}${listRow('Чат с психологом','',icons.chat,\"alert('Ссылка пока не подключена')\")}${[5,0,4]");
 html=html.replace('</style>', '#view#view#view#view#view#view#view[data-screen=community] .module-list>.sectionlink{padding:12px 14px 14px!important;gap:12px!important}#view#view#view#view#view#view#view[data-screen=community] .module-list>.sectionlink>span{line-height:1.2!important}#view#view#view#view#view#view#view[data-screen=community] .module-list>.sectionlink small{margin-top:4px!important;line-height:1.25!important}</style>');
 
 html=html.replace('class="plus" aria-label="Добавить запись"','class="plus" aria-label="Дневник питания"');
