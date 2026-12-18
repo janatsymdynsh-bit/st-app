@@ -218,7 +218,7 @@ html body .shell.shell{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px
 #view .wellness-graph .wellness-plot text{fill:#E8D9DB}
 #view#view#view#view#view#view#view .wellness-legend button,#view#view .wellness-demo-toggle{color:#FFF7F2!important;border-color:#FFFFFF40!important}
 #view .wellness-legend button svg{width:18px;height:18px;margin:0 0 0 auto;flex:none}
-#view .wg-readout{margin-top:8px;margin-bottom:8px;min-height:0;font-size:14px}
+#view .wg-readout{margin-top:10px;margin-bottom:8px;min-height:0;font-size:14px}
 #view .wellness-legend{margin-top:8px}
 #view#view#view#view#view#view .wg-readout>div>span{font:inherit!important;font-stretch:normal!important;font-variation-settings:normal!important;letter-spacing:normal!important}
 #view#view#view#view#view#view .wg-readout>div>span.wg-active{color:#FFF7F2!important;font-weight:500!important;opacity:1}
@@ -229,7 +229,7 @@ html body .shell.shell{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px
 #view .wellness-graph{scroll-margin-top:16px}
 #view#view#view#view#view#view .wellness-dynamics-link{margin-top:12px;width:100%;background:linear-gradient(145deg,#8A2947,#4C0F20)!important;color:#FFF7F2!important;border-color:transparent!important}
 #view#view .wellness-graph .wellness-plot{margin-top:0!important}
-#view .wg-readout>div{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:12px;margin-top:6px}
+#view .wg-readout>div{display:grid;grid-template-columns:1fr 1fr;gap:2px 4px;font-size:12px;margin-top:6px}
 #view .wellness-plot{touch-action:pan-y;cursor:crosshair;user-select:none}
 #view#view#view#view#view#view#view .diary-form #diary-status:not(:empty){margin:10px 0 0!important;padding:0!important;line-height:1.35!important}
 #view#view#view#view#view#view#view .diary-form{padding-bottom:17px!important}
