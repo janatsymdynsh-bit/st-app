@@ -131,12 +131,28 @@ function applyWellnessHistory(html){
   let graphDemo=true;
   const demoSeries=[[2,3,2,3,4,3,4,3,4,4,3,4,5,4,4,5,4,5,4,5,5],[2,2,3,2,3,3,4,3,3,4,3,4,4,3,4,5,4,4,5,4,5],[3,4,3,4,3,4,4,5,4,3,4,5,4,5,4,5,4,5,5,4,5],[2,3,3,2,3,4,3,4,3,4,4,3,4,4,5,4,4,5,4,5,4]];
   window.npGraphDemo=()=>{graphDemo=!graphDemo;const el=document.querySelector('.wellness-graph');if(el)el.outerHTML=graph()};
-  function graph(){const graphEntries=graphDemo?Object.fromEntries(dates.filter((k,i)=>![6,15].includes(i)).map(k=>[k,{values:Object.fromEntries(graphMetrics.map(([id],j)=>[id,demoSeries[j][dates.indexOf(k)]]))}])):entries;const x=i=>24+i*14.5,y=v=>154-(v-1)*32;let svg='<svg viewBox="0 0 334 184" role="img" aria-label="Динамика оценок за 21 день">';
-   for(let v=1;v<=5;v++)svg+='<path d="M24 '+y(v)+'H314" stroke="#D9C6CA" fill="none"/><text x="10" y="'+(y(v)+4)+'">'+v+'</text>';
-   for(const i of [0,4,9,14,20])svg+='<text x="'+x(i)+'" y="175" text-anchor="middle">'+(i+1)+'</text>';
-   for(const [id,label,color] of graphMetrics){if(!visible.has(id))continue;let prev=null;dates.forEach((k,i)=>{const v=Number(graphEntries[k]?.values?.[id]);if(!(v>=1&&v<=5)){prev=null;return}const px=x(i),py=y(v);if(prev){const mid=(prev[0]+px)/2;svg+='<path d="M'+prev.join(' ')+' C'+mid+' '+prev[1]+' '+mid+' '+py+' '+px+' '+py+'" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linecap="round"/>'}svg+='<circle cx="'+px+'" cy="'+py+'" r="2.8" fill="'+color+'"><title>'+label+' · день '+(i+1)+': '+v+'/5</title></circle>';prev=[px,py]})}
-   const count=dates.filter(k=>graphMetrics.some(([id])=>Number(graphEntries[k]?.values?.[id])>=1&&Number(graphEntries[k]?.values?.[id])<=5)).length;
-   return '<section class="card wellness-graph"><h2>Динамика самочувствия</h2><p>21 день проекта</p><button class="wellness-demo-toggle" type="button" onclick="npGraphDemo()">'+(graphDemo?'Демо-данные · показать мои записи':'Мои записи · показать пример')+'</button>'+svg+'</svg><div class="wellness-legend">'+graphMetrics.map(([id,label,color])=>'<button type="button" aria-pressed="'+visible.has(id)+'" onclick="npToggleGraph(\''+id+'\')"><i style="background:'+color+'"></i>'+label+'</button>').join('')+'</div><p>Заполнено '+count+' из 21 дня</p><div class="wellness-graph-progress"><i style="width:'+count/21*100+'%"></i></div>'+(count===0?'<p>Заполни дневник, чтобы увидеть динамику.</p>':'<p>Пропущенные дни не учитываются.</p>')+'</section>'}
+  let graphDay=10;
+  const shades=['#FFF7F2','#F3B9CA','#D989A7','#E8D9DB'];
+  graphMetrics.forEach((m,i)=>m[2]=shades[i]);
+  window.npGraphDay=i=>{graphDay=Math.max(0,Math.min(20,i));const el=document.querySelector('.wellness-graph');if(el)el.outerHTML=graph()};
+  window.npGraphTouch=e=>{const b=e.currentTarget.getBoundingClientRect();window.npGraphDay(Math.round(((e.clientX-b.left)/b.width*334-24)/14.5))};
+  function graph(){
+   const graphEntries=graphDemo?Object.fromEntries(dates.filter((k,i)=>![6,15].includes(i)).map(k=>[k,{values:Object.fromEntries(graphMetrics.map(([id],j)=>[id,demoSeries[j][dates.indexOf(k)]]))}])):entries;
+   const x=i=>24+i*14.5,y=v=>174-(v-1)*36,valid=v=>v>=1&&v<=5;
+   let svg='<svg class="wellness-plot" viewBox="0 0 334 204" role="img" aria-label="Динамика оценок" onclick="npGraphTouch(event)"><defs>'+graphMetrics.map(([id,label,color])=>'<linearGradient id="wg-'+id+'" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+color+'" stop-opacity=".22"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient>').join('')+'</defs>';
+   for(let v=1;v<=5;v++)svg+='<path d="M24 '+y(v)+'H314" stroke="#FFF7F2" stroke-opacity=".12" fill="none"/><text x="10" y="'+(y(v)+4)+'">'+v+'</text>';
+   for(const i of [0,4,9,14,20])svg+='<text x="'+x(i)+'" y="195" text-anchor="middle">'+(i+1)+'</text>';
+   const active=graphMetrics.filter(([id])=>visible.has(id));
+   for(const [id,label,color] of active){let runs=[],run=[];dates.forEach((k,i)=>{const v=Number(graphEntries[k]?.values?.[id]);if(valid(v))run.push([x(i),y(v)]);else if(run.length){runs.push(run);run=[]}});if(run.length)runs.push(run);
+    for(const pts of runs){let d='M'+pts[0].join(' ');for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],mid=(a[0]+b[0])/2;d+=' C'+mid+' '+a[1]+' '+mid+' '+b[1]+' '+b.join(' ')}
+    if(active.length===1&&pts.length>1)svg+='<path d="'+d+' L'+pts.at(-1)[0]+' 174 L'+pts[0][0]+' 174 Z" fill="url(#wg-'+id+')"/>';
+    svg+='<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="'+(id==='comfort'?'4 3':id==='mood'?'1 3':'none')+'"/>';if(pts.length===1)svg+='<circle cx="'+pts[0][0]+'" cy="'+pts[0][1]+'" r="3" fill="'+color+'"/>'}}
+   svg+='<path d="M'+x(graphDay)+' 24V174" stroke="#FFF7F2" stroke-opacity=".5"/>';
+   for(const [id,label,color] of active){const v=Number(graphEntries[dates[graphDay]]?.values?.[id]);if(valid(v))svg+='<circle cx="'+x(graphDay)+'" cy="'+y(v)+'" r="8" fill="'+color+'" opacity=".2"/><circle cx="'+x(graphDay)+'" cy="'+y(v)+'" r="3.5" fill="'+color+'" stroke="#66172E" stroke-width="1"/>'}
+   const count=dates.filter(k=>graphMetrics.some(([id])=>valid(Number(graphEntries[k]?.values?.[id])))).length;
+   const eye=on=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'+(on?'':'<path d="m3 3 18 18"/>')+'</svg>';
+   return '<section class="card wellness-graph"><h2>Динамика самочувствия</h2><p>21 день проекта</p><button class="wellness-demo-toggle" type="button" onclick="npGraphDemo()">'+(graphDemo?'Демо-данные · показать мои записи':'Мои записи · показать пример')+'</button><div class="wg-readout"><strong>'+dateLabel(dates[graphDay])+' · День '+(graphDay+1)+'</strong><div>'+active.map(([id,label,color])=>'<span style="color:'+color+'">'+label+' '+(graphEntries[dates[graphDay]]?.values?.[id]??'—')+'</span>').join('')+'</div></div>'+svg+'</svg><input class="wg-day" aria-label="День проекта" type="range" min="0" max="20" value="'+graphDay+'" onchange="npGraphDay(Number(this.value))"><div class="wellness-legend">'+graphMetrics.map(([id,label,color])=>'<button type="button" aria-pressed="'+visible.has(id)+'" onclick="npToggleGraph(\''+id+'\')"><i style="background:'+color+'"></i>'+label+eye(visible.has(id))+'</button>').join('')+'</div><p>Заполнено '+count+' из 21 дня</p><div class="wellness-graph-progress"><i style="width:'+count/21*100+'%"></i></div><p>'+(count?'Пропущенные дни не учитываются.':'Заполни дневник, чтобы увидеть динамику.')+'</p></section>';
+  }
   window.npWellnessGraph=graph;
   window.npToggleGraph=id=>{visible.has(id)?visible.delete(id):visible.add(id);const el=document.querySelector('.wellness-graph');if(el)el.outerHTML=graph()};
   window.npSelectWellnessDay=i=>{selected=dates[i];const node=document.querySelector('.wellness-history');if(node){const holder=document.createElement('div');holder.innerHTML=history();node.replaceChildren(...holder.firstElementChild.childNodes)}};
@@ -189,6 +205,16 @@ html body .shell.shell{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px
 #view#view#view#view#view#view .wellness-history-entry>p:last-child{margin-bottom:0!important}
 #view#view#view#view#view#view .wellness-graph>p:last-child{margin-bottom:0!important}
 #view .wellness-demo-toggle{color:#66172E;background:transparent;border:1px solid #C5A2AC;border-radius:10px;padding:8px;font:inherit;font-size:12px}
+#view#view#view#view#view#view#view .wellness-graph{background:linear-gradient(155deg,#3B0F1A,#66172E 58%,#98576A)!important;color:#FFF7F2!important;border-color:#C5A2AC!important}
+#view#view#view#view#view#view#view .wellness-graph p{color:#E8D9DB!important}
+#view .wellness-graph .wellness-plot text{fill:#E8D9DB}
+#view#view#view#view#view#view#view .wellness-legend button,#view#view .wellness-demo-toggle{color:#FFF7F2!important;border-color:#FFFFFF40!important}
+#view .wellness-legend button svg{width:18px;height:18px;margin:0 0 0 auto;flex:none}
+#view .wg-readout{margin-top:14px;min-height:60px;font-size:14px}
+#view .wg-readout>div{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:12px;margin-top:6px}
+#view .wg-day{width:100%;accent-color:#E8D9DB;margin:0 0 12px}
+#view#view#view#view#view#view#view .diary-form #diary-status:not(:empty){margin:10px 0 0!important;padding:0!important;line-height:1.35!important}
+#view#view#view#view#view#view#view .diary-form{padding-bottom:17px!important}
 /* Diary history remains readable on the milk background, including after date selection. */
 #view#view#view#view#view#view .wellness-history{background:#F2EDE6!important;color:#3B0F1A!important;--glass-ink:#3B0F1A!important;--glass-muted:#67414D!important;--glass-line:#C5A2AC!important;border:1px solid #C5A2AC!important}
 #view#view#view#view#view#view .wellness-history :is(h2,h3,p,small,.wellness-label,.wellness-score){color:#3B0F1A!important}
