@@ -168,6 +168,10 @@ function applyWellnessHistory(html){
 }
 
 function applyReviewGeometry(html){
+html=html.replace('class="plus" aria-label="Добавить запись"','class="plus" aria-label="Дневник питания"');
+html=html.replace("v.dataset.screen=screen;let h='';","document.querySelector('.nav .plus').setAttribute('aria-current',screen==='food'?'page':'false');document.querySelectorAll('.nav [data-nav]').forEach(b=>b.setAttribute('aria-current',b.classList.contains('selected')?'page':'false'));v.dataset.screen=screen;let h='';");
+html=html.replace('</style>', 'html body .nav .nav-avatar{width:22px;height:22px;flex-shrink:0}html body .nav button:focus-visible{outline:2px solid #66172e;outline-offset:2px}html body .shell.shell{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))!important}</style>');
+
 html=html.replace("noticeRead=new Set([0,1])","noticeRead=new Set(demoNotices.map((_,i)=>i))");
 html=html.replace('class="action outline" onclick="noticeRead=new Set(demoNotices.map((_,i)=>i))','class="action outline notice-mark-all" ${noticeRead.size===demoNotices.length?\'disabled\':\'\'} onclick="noticeRead=new Set(demoNotices.map((_,i)=>i))');
 html=html.replace('<button class="summary-tile summary-reminder" onclick="materialIndex=0;go(\'material\')"><span class="event-icon">${icons.calendar}', '<button class="summary-tile summary-reminder" onclick="materialIndex=0;go(\'notifications\')"><span class="event-icon">${icons.calendar}');
