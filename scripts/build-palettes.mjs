@@ -127,12 +127,12 @@ function applyWellnessHistory(html){
   const dateLabel=k=>Number(k.slice(-2))+' января';
   function history(){const e=entries[selected];return '<section class="card wellness-history"><p class="muted">11–31 января · 21 день</p><div class="wellness-calendar">'+dates.map((k,i)=>'<button type="button" aria-label="'+dateLabel(k)+'" aria-pressed="'+(k===selected)+'" class="'+(entries[k]?'is-recorded':'')+'" onclick="npSelectWellnessDay('+i+')">'+(i+1)+'</button>').join('')+'</div><div class="wellness-history-entry"><h2 class="wellness-history-date">'+dateLabel(selected)+' · День '+(dates.indexOf(selected)+1)+'</h2>'+(e?'<div class="wellness-scales">'+measures.map(([id,label])=>'<div class="wellness-row"><span class="wellness-label">'+uiIcon(({sleep:'<path d="M20 15a8.5 8.5 0 0 1-11-11 8.5 8.5 0 1 0 11 11Z"/>',energy:'<path d="m13 3-8 11h7l-1 7 8-11h-7z"/>',mood:'<circle cx="12" cy="12" r="9"/><path d="M8 14a4 4 0 0 0 8 0M9 9h.01M15 9h.01"/>',comfort:'<path d="M3 12h4l3-7 4 14 3-7h4"/>'})[id])+(id==='comfort'?'Физ. комфорт':id==='sleep'?'Сон':label)+'</span><span class="wellness-scale">'+Array.from({length:5},(_,i)=>'<i class="'+(i<e.values[id]?'on':'')+'"></i>').join('')+'</span><span class="wellness-score">'+e.values[id]+'<small>/5</small></span></div>').join('')+'</div><div class="wellness-history-note"><small>Моя заметка</small><p>'+esc(e.note||'Без заметки')+'</p></div>':'<p class="muted">Нет записи за этот день.</p>')+'</div></section>'}
   const graphMetrics=[['sleep','Сон','#9B405A'],['energy','Энергия','#426F90'],['mood','Настроение','#94702C'],['comfort','Физ. комфорт','#46765D']];
-  const visible=new Set(graphMetrics.map(m=>m[0]));
+  const visible=new Set(['sleep']);
   let graphDemo=true;
   const demoSeries=[[1,1,1,2,2,2,2,3,3,3,3,3,4,4,4,4,4,5,5,5,5],[2,2,2,2,2,3,3,3,3,3,3,4,4,4,4,4,4,4,5,5,5],[3,3,3,3,4,4,4,4,4,4,3,3,3,4,4,4,4,5,5,5,5],[1,1,2,2,2,2,2,2,2,3,3,3,3,3,3,4,4,4,4,4,4]];
   window.npGraphDemo=()=>{graphDemo=!graphDemo;const el=document.querySelector('.wellness-graph');if(el)el.outerHTML=graph()};
   let graphDay=10;
-  const shades=['#FFF7F2','#F3B9CA','#D989A7','#E8D9DB'];
+  const shades=['#FFF7F2','#FFF7F2','#FFF7F2','#FFF7F2'];
   graphMetrics.forEach((m,i)=>m[2]=shades[i]);
   window.npGraphDay=i=>{graphDay=Math.max(0,Math.min(20,i));const el=document.querySelector('.wellness-graph');if(el){const tmp=document.createElement('div');tmp.innerHTML=graph();el.querySelector('.wg-readout').innerHTML=tmp.querySelector('.wg-readout').innerHTML;el.querySelector('.wellness-plot').innerHTML=tmp.querySelector('.wellness-plot').innerHTML}};
   window.npGraphStep=delta=>window.npGraphDay(graphDay+delta);
@@ -140,7 +140,7 @@ function applyWellnessHistory(html){
   function graph(){
    const graphEntries=graphDemo?Object.fromEntries(dates.filter((k,i)=>![6,15].includes(i)).map(k=>[k,{values:Object.fromEntries(graphMetrics.map(([id],j)=>[id,demoSeries[j][dates.indexOf(k)]]))}])):entries;
    const x=i=>24+i*14.5,y=v=>174-(v-1)*36,valid=v=>v>=1&&v<=5;
-   let svg='<svg class="wellness-plot" viewBox="0 0 334 204" role="img" aria-label="Динамика оценок" tabindex="0" onkeydown="if(event.key===\'ArrowLeft\'||event.key===\'ArrowRight\'){event.preventDefault();npGraphStep(event.key===\'ArrowLeft\'?-1:1)}" onpointerdown="this.setPointerCapture(event.pointerId);npGraphTouch(event)" onpointermove="if(this.hasPointerCapture(event.pointerId))npGraphTouch(event)"><defs>'+graphMetrics.map(([id,label,color])=>'<linearGradient id="wg-'+id+'" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="174"><stop stop-color="'+color+'" stop-opacity=".16"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient>').join('')+'</defs>';
+   let svg='<svg class="wellness-plot" viewBox="0 0 334 204" role="img" aria-label="Динамика оценок" tabindex="0" onkeydown="if(event.key===\'ArrowLeft\'||event.key===\'ArrowRight\'){event.preventDefault();npGraphStep(event.key===\'ArrowLeft\'?-1:1)}" onpointerdown="this.setPointerCapture(event.pointerId);npGraphTouch(event)" onpointermove="if(this.hasPointerCapture(event.pointerId))npGraphTouch(event)"><defs>'+graphMetrics.map(([id,label,color])=>'<linearGradient id="wg-'+id+'" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="174"><stop stop-color="'+color+'" stop-opacity=".30"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient>').join('')+'</defs>';
    for(let v=1;v<=5;v++)svg+='<path d="M24 '+y(v)+'H314" stroke="#FFF7F2" stroke-opacity=".12" fill="none"/><text x="10" y="'+(y(v)+4)+'">'+v+'</text>';
    for(const i of [0,4,9,14,20])svg+='<text x="'+x(i)+'" y="195" text-anchor="middle">'+(i+1)+'</text>';
    const active=graphMetrics.filter(([id])=>visible.has(id));
@@ -155,10 +155,10 @@ function applyWellnessHistory(html){
    for(const [id,label,color] of active){const v=Number(graphEntries[dates[graphDay]]?.values?.[id]);if(valid(v))svg+='<circle cx="'+x(graphDay)+'" cy="'+y(v)+'" r="8" fill="'+color+'" opacity=".2"/><circle cx="'+x(graphDay)+'" cy="'+y(v)+'" r="3.5" fill="'+color+'" stroke="#66172E" stroke-width="1"/>'}
    const count=dates.filter(k=>graphMetrics.some(([id])=>valid(Number(graphEntries[k]?.values?.[id])))).length;
    const eye=on=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'+(on?'':'<path d="m3 3 18 18"/>')+'</svg>';
-   return '<section class="card wellness-graph"><h2>Динамика самочувствия</h2><p>21 день проекта</p><button class="wellness-demo-toggle" type="button" onclick="npGraphDemo()">'+(graphDemo?'Демо-данные · показать мои записи':'Мои записи · показать пример')+'</button><div class="wg-readout"><strong>'+dateLabel(dates[graphDay])+' · День '+(graphDay+1)+'</strong><div>'+(graphEntries[dates[graphDay]]?active.map(([id,label,color])=>'<span style="color:'+color+'">'+label+': '+(graphEntries[dates[graphDay]]?.values?.[id]??'—')+'</span>').join(''):'<span>Нет записи</span>')+'</div></div>'+svg+'</svg><div class="wellness-legend">'+graphMetrics.map(([id,label,color])=>'<button type="button" aria-pressed="'+visible.has(id)+'" onclick="npToggleGraph(\''+id+'\')"><i style="background:'+color+'"></i>'+label+eye(visible.has(id))+'</button>').join('')+'</div><p>Заполнено '+count+' из 21 дня</p><div class="wellness-graph-progress"><i style="width:'+count/21*100+'%"></i></div><p>'+(count?'Пропущенные дни не учитываются.':'Заполни дневник, чтобы увидеть динамику.')+'</p></section>';
+   return '<section class="card wellness-graph"><h2>Динамика самочувствия</h2><p>21 день проекта</p><button class="wellness-demo-toggle" type="button" onclick="npGraphDemo()">'+(graphDemo?'Демо-данные · показать мои записи':'Мои записи · показать пример')+'</button><div class="wellness-legend">'+graphMetrics.map(([id,label,color])=>'<button type="button" aria-pressed="'+visible.has(id)+'" onclick="npToggleGraph(\''+id+'\')"><i style="background:'+color+'"></i>'+label+'</button>').join('')+'</div><div class="wg-readout"><strong>'+dateLabel(dates[graphDay])+' · День '+(graphDay+1)+'</strong><div>'+(graphEntries[dates[graphDay]]?active.map(([id,label,color])=>'<span style="color:'+color+'">'+label+': '+(graphEntries[dates[graphDay]]?.values?.[id]??'—')+'</span>').join(''):'<span>Нет записи</span>')+'</div></div>'+svg+'</svg><p>Заполнено '+count+' из 21 дня</p><div class="wellness-graph-progress"><i style="width:'+count/21*100+'%"></i></div><p>'+(count?'Пропущенные дни не учитываются.':'Заполни дневник, чтобы увидеть динамику.')+'</p></section>';
   }
   window.npWellnessGraph=graph;
-  window.npToggleGraph=id=>{visible.has(id)?visible.delete(id):visible.add(id);const el=document.querySelector('.wellness-graph');if(el)el.outerHTML=graph()};
+  window.npToggleGraph=id=>{visible.clear();visible.add(id);const el=document.querySelector('.wellness-graph');if(el)el.outerHTML=graph()};
   window.npSelectWellnessDay=i=>{selected=dates[i];const node=document.querySelector('.wellness-history');if(node){const holder=document.createElement('div');holder.innerHTML=history();node.replaceChildren(...holder.firstElementChild.childNodes)}};
   window.npWellnessScreen=()=>{const k=today(),e=entries[k];return '<button class="back-btn" onclick="go(\'sections\')">← Разделы</button><h1>Дневник самочувствия</h1><form class="card diary-form" onsubmit="saveWellness(event)"><div class="tag">'+dateLabel(k)+(k!==localDate()?' · демо':'')+'</div><h2>Как ты сегодня себя чувствуешь?</h2>'+scales(e?e.values:{})+'<label for="diary-note" class="muted">Твои мысли и ощущения</label><textarea id="diary-note" rows="4" placeholder="Что хочется отметить?">'+esc(e?e.note:'')+'</textarea><button class="action blue" type="submit">Сохранить запись</button><p class="muted" id="diary-status" aria-live="polite"></p></form><h2 class="wellness-history-heading">История самочувствия</h2>'+history()};
   window.npSaveWellness=e=>{e.preventDefault();const k=today();wellbeing=valuesFrom(e.target);wellnessSaved=true;diaryNote=document.getElementById('diary-note').value;entries[k]={values:wellbeing,note:diaryNote};selected=k;const ok=storeDemo('wellnessHistoryV1',entries);storeDemo('wellbeing',wellbeing);document.querySelector('.wellness-history').outerHTML=history();document.getElementById('diary-status').textContent=ok?'Запись сохранена на этом устройстве.':'Запись сохранена в текущем сеансе.'};
@@ -201,7 +201,10 @@ html body #view#view#view#view#view#view#view#view input[type=range]::-moz-range
 #view .wellness-graph svg text{font:10px sans-serif;fill:#67414D}
 #view .wellness-legend{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #view#view#view#view#view#view .wellness-legend button{display:flex;align-items:center;gap:6px;min-height:40px;padding:6px 8px;border:1px solid #C5A2AC;border-radius:10px;background:transparent;color:#3B0F1A;font-size:12px}
-#view .wellness-legend button[aria-pressed=false]{opacity:.45}
+#view .wellness-legend button[aria-pressed=false]{opacity:.8}
+#view#view#view#view#view#view#view#view .wellness-legend button[aria-pressed=true]{background:#FFF7F2!important;color:#66172E!important;border-color:#FFF7F2!important}
+#view .wellness-legend button i{display:none}
+#view#view .wellness-legend button{justify-content:center}
 #view .wellness-legend i{width:9px;height:9px;border-radius:50%;flex:none}
 #view .wellness-graph-progress{height:5px;border-radius:10px;background:#D9C6CA;overflow:hidden}
 #view .wellness-graph-progress i{display:block;height:100%;background:#66172E}
@@ -215,7 +218,7 @@ html body .shell.shell{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px
 #view#view#view#view#view#view#view .wellness-legend button,#view#view .wellness-demo-toggle{color:#FFF7F2!important;border-color:#FFFFFF40!important}
 #view .wellness-legend button svg{width:18px;height:18px;margin:0 0 0 auto;flex:none}
 #view .wg-readout{margin-top:14px;min-height:60px;font-size:14px}
-#view .wg-readout>div{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:12px;margin-top:6px}
+#view .wg-readout>div{display:grid;grid-template-columns:1fr;gap:4px;font-size:14px;margin-top:6px}
 #view .wellness-plot{touch-action:pan-y;cursor:crosshair;user-select:none}
 #view#view#view#view#view#view#view .diary-form #diary-status:not(:empty){margin:10px 0 0!important;padding:0!important;line-height:1.35!important}
 #view#view#view#view#view#view#view .diary-form{padding-bottom:17px!important}
