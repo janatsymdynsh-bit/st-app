@@ -161,7 +161,7 @@ function applyWellnessHistory(html){
   window.npWellnessGraph=graph;
   window.npToggleGraph=id=>{visible.clear();visible.add(id);const el=document.querySelector('.wellness-graph');if(el)el.outerHTML=graph()};
   window.npSelectWellnessDay=i=>{selected=dates[i];const node=document.querySelector('.wellness-history');if(node){const holder=document.createElement('div');holder.innerHTML=history();node.replaceChildren(...holder.firstElementChild.childNodes)}};
-  window.npWellnessScreen=()=>{const k=today(),e=entries[k];return '<button class="back-btn" onclick="go(\'sections\')">← Разделы</button><h1>Дневник самочувствия</h1><form class="card diary-form" onsubmit="saveWellness(event)"><div class="tag">'+dateLabel(k)+(k!==localDate()?' · демо':'')+'</div><h2>Как ты сегодня себя чувствуешь?</h2>'+scales(e?e.values:{})+'<label for="diary-note" class="muted">Твои мысли и ощущения</label><textarea id="diary-note" rows="4" placeholder="Что хочется отметить?">'+esc(e?e.note:'')+'</textarea><button class="action blue" type="submit">Сохранить запись</button><p class="muted" id="diary-status" aria-live="polite"></p></form><h2 class="wellness-history-heading">История самочувствия</h2>'+history()+'<button class="action outline wellness-dynamics-link" type="button" onclick="npOpenDynamics()">Посмотреть динамику</button>'};
+  window.npWellnessScreen=()=>{const k=today(),e=entries[k];return '<button class="back-btn" onclick="go(\'sections\')">← Разделы</button><h1>Дневник самочувствия</h1><form class="card diary-form" onsubmit="saveWellness(event)"><div class="tag">'+dateLabel(k)+(k!==localDate()?' · демо':'')+'</div><h2>Как ты сегодня себя чувствуешь?</h2>'+scales(e?e.values:{})+'<label for="diary-note" class="muted">Твои мысли и ощущения</label><textarea id="diary-note" rows="4" placeholder="Что хочется отметить?">'+esc(e?e.note:'')+'</textarea><button class="action blue" type="submit">Сохранить запись</button><p class="muted" id="diary-status" aria-live="polite"></p></form><h2 class="wellness-history-heading">История самочувствия</h2>'+history()+'<button class="action blue wellness-dynamics-link" type="button" onclick="npOpenDynamics()">Посмотреть динамику</button>'};
   window.npSaveWellness=e=>{e.preventDefault();const k=today();wellbeing=valuesFrom(e.target);wellnessSaved=true;diaryNote=document.getElementById('diary-note').value;entries[k]={values:wellbeing,note:diaryNote};selected=k;const ok=storeDemo('wellnessHistoryV1',entries);storeDemo('wellbeing',wellbeing);document.querySelector('.wellness-history').outerHTML=history();document.getElementById('diary-status').textContent=ok?'Запись сохранена на этом устройстве.':'Запись сохранена в текущем сеансе.'};
  }
  return (html.slice(0,start)+'('+historyRuntime.toString()+')();\nfunction wellnessScreen(){return window.npWellnessScreen()}\nfunction saveWellness(e){window.npSaveWellness(e)}\n'+html.slice(end)).replace('</style>', '#view .wellness-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0 16px}#view .wellness-calendar button{aspect-ratio:1;border:1px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:inherit;min-width:0;padding:0}#view .wellness-calendar button.is-recorded{background:#E8D9DB;color:#3B0F1A;border-color:#C5A2AC}#view .wellness-calendar button[aria-pressed=true]{background:#66172E;color:#FFF7F2;border-color:#FFF7F2}#view .wellness-history-entry{border-top:1px solid var(--glass-line);padding-top:12px}#view .wellness-history-note{border-top:1px solid var(--glass-line);margin-top:12px;padding-top:12px}#view .wellness-history-note p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0}</style>');
@@ -194,7 +194,7 @@ html body #view#view#view#view#view#view#view#view input[type=range]::-moz-range
 #view#view#view#view#view#view>h1:has(+.card){margin-bottom:16px!important}
 #view#view#view#view#view#view>h1+.card{margin-top:0!important}
 #view#view#view#view#view#view .wellness-history-entry h3{font-stretch:normal!important;font-variation-settings:normal!important;font-weight:600!important;font-size:21px!important}
-#view#view#view#view#view#view .wellness-history-date{margin:0 0 12px!important}
+#view#view#view#view#view#view .wellness-history-date{font-size:14px!important;margin:0 0 12px!important}
 #view#view#view#view#view#view .wellness-graph{background:#F2EDE6!important;color:#3B0F1A!important;border:1px solid #C5A2AC!important;padding:15px 16px 17px!important}
 #view#view#view#view#view#view .wellness-graph h2{font-size:19px!important;line-height:1.2!important;margin:0 0 8px!important;color:inherit!important}
 #view#view#view#view#view#view .wellness-graph p{font-size:13px!important;color:#67414D!important;margin:8px 0!important}
@@ -208,7 +208,7 @@ html body #view#view#view#view#view#view#view#view input[type=range]::-moz-range
 #view#view .wellness-legend button{justify-content:center}
 #view .wellness-legend i{width:9px;height:9px;border-radius:50%;flex:none}
 #view .wellness-graph-progress{height:5px;border-radius:10px;background:#4C0F20;overflow:hidden}
-#view .wellness-graph-progress i{display:block;height:100%;background:#FFF7F2}
+#view .wellness-graph-progress i{display:block;height:100%;background:#FFF7F2;border-radius:999px}
 html body .shell.shell{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
 #view#view#view#view#view#view .wellness-history-entry>p:last-child{margin-bottom:0!important}
 #view#view#view#view#view#view .wellness-graph>p:last-child{margin-bottom:0!important}
@@ -220,14 +220,14 @@ html body .shell.shell{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px
 #view .wellness-legend button svg{width:18px;height:18px;margin:0 0 0 auto;flex:none}
 #view .wg-readout{margin-top:14px;min-height:0;font-size:14px}
 #view .wellness-legend{margin-top:8px}
-#view#view#view .wg-readout>div>span{font-family:inherit!important;font-size:inherit!important;letter-spacing:normal!important}
-#view#view#view .wg-readout .wg-active{color:#FFF7F2!important;font-weight:600!important;opacity:1}
-#view#view .wg-readout .wg-inactive{color:#E8D9DB!important;opacity:.8;font-weight:500}
+#view#view#view#view#view#view .wg-readout>div>span{font:inherit!important;font-stretch:normal!important;font-variation-settings:normal!important;letter-spacing:normal!important}
+#view#view#view#view#view#view .wg-readout>div>span.wg-active{color:#FFF7F2!important;font-weight:500!important;opacity:1}
+#view#view#view#view#view#view .wg-readout>div>span.wg-inactive{color:#E8D9DB!important;opacity:.8;font-weight:500!important}
 #view#view .wellness-graph .wg-dash-note{font-size:12px;margin:0 0 12px!important;display:flex;align-items:center;gap:8px}
 #view .wg-dash-symbol{display:inline-flex;gap:3px;flex:none}
 #view .wg-dash-symbol i{width:7px;height:2px;border-radius:2px;background:#E8D9DB}
 #view .wellness-graph{scroll-margin-top:16px}
-#view .wellness-dynamics-link{margin-top:12px;width:100%}
+#view#view#view#view#view#view .wellness-dynamics-link{margin-top:12px;width:100%;background:linear-gradient(145deg,#8A2947,#4C0F20)!important;color:#FFF7F2!important;border-color:transparent!important}
 #view#view .wellness-graph .wellness-plot{margin-top:0!important}
 #view .wg-readout>div{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:12px;margin-top:6px}
 #view .wellness-plot{touch-action:pan-y;cursor:crosshair;user-select:none}
