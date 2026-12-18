@@ -168,6 +168,9 @@ function applyWellnessHistory(html){
 }
 
 function applyReviewGeometry(html){
+html=html.replace('nearbyPanel()}<div class="module-list">${[5,0,4]', 'nearbyPanel()}<div class="module-list">${listRow("Канал потока","",icons.chat,"alert(\'Ссылка пока не подключена\')")}${listRow("Чат с психологом","",icons.chat,"alert(\'Ссылка пока не подключена\')")}${[5,0,4]');
+html=html.replace('</style>', '#view#view#view#view#view#view#view[data-screen=community] .module-list>.sectionlink{padding:12px 14px 14px!important;gap:12px!important}#view#view#view#view#view#view#view[data-screen=community] .module-list>.sectionlink>span{line-height:1.2!important}#view#view#view#view#view#view#view[data-screen=community] .module-list>.sectionlink small{margin-top:4px!important;line-height:1.25!important}</style>');
+
 html=html.replace('class="plus" aria-label="Добавить запись"','class="plus" aria-label="Дневник питания"');
 html=html.replace("v.dataset.screen=screen;let h='';","document.querySelector('.nav .plus').setAttribute('aria-current',screen==='food'?'page':'false');document.querySelectorAll('.nav [data-nav]').forEach(b=>b.setAttribute('aria-current',b.classList.contains('selected')?'page':'false'));v.dataset.screen=screen;let h='';");
 html=html.replace('</style>', 'html body .nav .nav-avatar{width:22px;height:22px;flex-shrink:0}html body .nav button:focus-visible{outline:2px solid #66172e;outline-offset:2px}html body .shell.shell{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))!important}</style>');
