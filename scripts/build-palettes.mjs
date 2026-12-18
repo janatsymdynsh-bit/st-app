@@ -218,7 +218,7 @@ html body .shell.shell{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px
 #view .wellness-graph .wellness-plot text{fill:#E8D9DB}
 #view#view#view#view#view#view#view .wellness-legend button,#view#view .wellness-demo-toggle{color:#FFF7F2!important;border-color:#FFFFFF40!important}
 #view .wellness-legend button svg{width:18px;height:18px;margin:0 0 0 auto;flex:none}
-#view .wg-readout{margin-top:14px;min-height:0;font-size:14px}
+#view .wg-readout{margin-top:8px;margin-bottom:8px;min-height:0;font-size:14px}
 #view .wellness-legend{margin-top:8px}
 #view#view#view#view#view#view .wg-readout>div>span{font:inherit!important;font-stretch:normal!important;font-variation-settings:normal!important;letter-spacing:normal!important}
 #view#view#view#view#view#view .wg-readout>div>span.wg-active{color:#FFF7F2!important;font-weight:500!important;opacity:1}
